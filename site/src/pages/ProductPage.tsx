@@ -1,4 +1,4 @@
-import { LOCALE, t } from '../i18n'
+import { LOCALE, colorLabel, t } from '../i18n'
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ShoppingBag, Heart, Truck, ShieldCheck, RefreshCw, ChevronRight, Plus, Minus, Check, Package, Info, Sparkles, CheckCircle } from 'lucide-react';
@@ -125,7 +125,7 @@ export const ProductPage: React.FC = () => {
 
             <div className="flex items-center gap-3 mb-6">
               <Rating value={product.rating} />
-              <span className="text-sm text-gray-500">{product.rating} ({product.reviews} ta sharh)</span>
+              <span className="text-sm text-gray-500">{product.reviews > 0 ? `${product.rating} (${product.reviews} ${t('ta sharh')})` : t('Hali sharhlar yo\'q')}</span>
             </div>
 
             <div className="flex items-baseline gap-3 mb-6">
@@ -139,7 +139,7 @@ export const ProductPage: React.FC = () => {
 
             {/* Colors */}
             <div className="mb-6">
-              <h3 className="font-semibold mb-3">{t('Rang:')}<span className="text-brand-600">{selectedColor?.name}</span></h3>
+              <h3 className="font-semibold mb-3">{t('Rang:')}<span className="text-brand-600">{selectedColor ? colorLabel(selectedColor.name) : ''}</span></h3>
               <div className="flex gap-3">
                 {product.colors.map(color => (
                   <button
@@ -147,7 +147,7 @@ export const ProductPage: React.FC = () => {
                     onClick={() => setSelectedColor(color)}
                     className={`w-12 h-12 rounded-full border-2 transition ${selectedColor?.name === color.name ? 'border-brand-600 scale-110' : 'border-gray-200'}`}
                     style={{ backgroundColor: color.hex }}
-                    title={color.name}
+                    title={colorLabel(color.name)}
                   />
                 ))}
               </div>

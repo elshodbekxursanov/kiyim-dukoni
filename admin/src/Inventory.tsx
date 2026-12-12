@@ -1,4 +1,4 @@
-import { t } from './i18n'
+import { ev, t } from './i18n'
 import { useCallback, useEffect, useState } from 'react'
 import { api, can, dt, Me, Page } from './api'
 import { Field, Modal, Pager, errMsg, useToast } from './ui'
@@ -15,7 +15,7 @@ export default function Inventory({ me }: { me: Me }) {
     <div className="card" style={{ padding: 6 }}>{tab === 'stock' ? <table><thead><tr><th>{t('Mahsulot')}</th><th>{t('SKU')}</th><th>{t('Rang/O\'lcham')}</th><th>{t('Ombor')}</th><th>{t('Qoldiq')}</th><th>{t('Rezerv')}</th><th>{t('Mavjud')}</th><th></th></tr></thead><tbody>
       {data?.results.map(r => <tr key={r.id}><td>{r.product}</td><td>{r.sku}</td><td>{r.color} / {r.size}</td><td>{r.warehouse_code}</td><td>{r.quantity}</td><td>{r.reserved_quantity}</td><td><span className={'pill ' + (r.available <= 3 ? 'bad' : 'ok')}>{r.available}</span></td>
         <td>{w && <button className="btn ghost sm" onClick={() => setMv({ variant: r.variant, warehouse: r.warehouse, type: 'IN', quantity: '', note: '', label: `${r.product} ${r.color}/${r.size}`, current: r.quantity })}>{t('Harakat')}</button>}</td></tr>)}</tbody></table>
-      : <table><thead><tr><th>{t('Sana')}</th><th>{t('SKU')}</th><th>{t('Tur')}</th><th>{t('Miqdor')}</th><th>{t('Ref')}</th><th>{t('Xodim')}</th><th>{t('Izoh')}</th></tr></thead><tbody>{data?.results.map(r => <tr key={r.id}><td>{dt(r.created_at)}</td><td>{r.sku}</td><td><span className="pill info">{r.type}</span></td><td>{r.quantity}</td><td>{r.reference}</td><td>{r.staff_name}</td><td>{r.note}</td></tr>)}</tbody></table>}
+      : <table><thead><tr><th>{t('Sana')}</th><th>{t('SKU')}</th><th>{t('Tur')}</th><th>{t('Miqdor')}</th><th>{t('Ref')}</th><th>{t('Xodim')}</th><th>{t('Izoh')}</th></tr></thead><tbody>{data?.results.map(r => <tr key={r.id}><td>{dt(r.created_at)}</td><td>{r.sku}</td><td><span className="pill info">{ev(r.type)}</span></td><td>{r.quantity}</td><td>{r.reference}</td><td>{r.staff_name}</td><td>{r.note}</td></tr>)}</tbody></table>}
       {data && !data.results.length && <div className="empty">{t('Ma\'lumot yo\'q')}</div>}</div>
     {data && <Pager count={data.count} offset={offset} limit={25} onChange={setOffset} />}
     {mv && <Modal title={mv.label} onClose={() => setMv(null)}>

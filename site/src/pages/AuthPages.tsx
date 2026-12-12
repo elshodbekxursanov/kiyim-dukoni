@@ -1,4 +1,4 @@
-import { LOCALE, t } from '../i18n'
+import { LOCALE, ev, t } from '../i18n'
 import React, { FormEvent, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Eye, EyeOff, ShieldCheck } from 'lucide-react';
@@ -151,7 +151,7 @@ export const AccountPage: React.FC = () => {
           {orders?.map(o => (
             <div key={o.id} className="p-4 border border-gray-200 rounded-xl flex items-center justify-between">
               <div><p className="font-bold">{o.number}</p><p className="text-sm text-gray-500">{new Date(o.created_at).toLocaleDateString(LOCALE)}</p></div>
-              <div className="text-right"><p className="font-bold">{Number(o.total).toLocaleString(LOCALE)} {t("so'm")}</p><p className="text-sm text-gray-500">{o.status}</p></div>
+              <div className="text-right"><p className="font-bold">{Number(o.total).toLocaleString(LOCALE)} {t("so'm")}</p><p className="text-sm text-gray-500">{ev(o.status)}</p></div>
             </div>
           ))}
         </div>

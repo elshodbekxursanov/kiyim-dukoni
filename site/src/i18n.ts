@@ -210,6 +210,104 @@ const D: Record<string, [string, string]> = {
   'Savatchaga qo\'shish': ['Добавить в корзину', 'Add to cart'],
   'ta mahsulot topildi': ['товаров найдено', 'products found'],
   'Filtrlar': ['Фильтры', 'Filters'],
+  'ta sharh': ['отзывов', 'reviews'],
+  'Tarkib': ['Состав', 'Material'],
+  'Brend': ['Бренд', 'Brand'],
+  'Mavsum': ['Сезон', 'Season'],
+  'Hali sharhlar yo\'q': ['Отзывов пока нет', 'No reviews yet'],
+  'Buyurtma berish': ['Оформить заказ', 'Place order'],
+}
+
+const E: Record<string, [string, string, string]> = {
+  'NEW': ['Yangi', 'Новый', 'New'],
+  'CONFIRMED': ['Tasdiqlangan', 'Подтверждён', 'Confirmed'],
+  'PREPARING': ['Tayyorlanmoqda', 'Собирается', 'Preparing'],
+  'READY': ['Tayyor', 'Готов', 'Ready'],
+  'IN_DELIVERY': ['Yetkazilmoqda', 'В доставке', 'In delivery'],
+  'DELIVERED': ['Yetkazilgan', 'Доставлен', 'Delivered'],
+  'COMPLETED': ['Yakunlangan', 'Завершён', 'Completed'],
+  'CANCELLED': ['Bekor qilingan', 'Отменён', 'Cancelled'],
+  'RETURNED': ['Qaytarilgan', 'Возврат', 'Returned'],
+}
+export function ev(v: unknown): string {
+  const k = String(v ?? '')
+  const e = E[k]
+  return e ? e[{ uz: 0, ru: 1, en: 2 }[getLang()]] : k
+}
+
+const ERR: Record<string, [string, string, string]> = {
+  address_required: ['Yetkazish manzili kiritilmagan', 'Не указан адрес доставки', 'Delivery address is required'],
+  already_paid: ['Buyurtma allaqachon to\'langan', 'Заказ уже оплачен', 'Order is already paid'],
+  amount_mismatch: ['To\'lov summasi mos kelmadi', 'Сумма платежа не совпадает', 'Payment amount mismatch'],
+  auth_failed: ['Kirish rad etildi', 'Доступ отклонён', 'Authentication failed'],
+  bad_amount: ['Noto\'g\'ri summa', 'Неверная сумма', 'Invalid amount'],
+  bad_signature: ['Imzo noto\'g\'ri', 'Неверная подпись', 'Invalid signature'],
+  bad_total: ['Jami summa noto\'g\'ri', 'Неверная итоговая сумма', 'Invalid total'],
+  bad_type: ['Noma\'lum harakat turi', 'Неизвестный тип движения', 'Unknown movement type'],
+  bad_upload: ['Fayl noto\'g\'ri yoki juda katta', 'Файл неподходящий или слишком большой', 'Invalid or too large file'],
+  below_reserved: ['Miqdor rezervdan kam bo\'lishi mumkin emas', 'Количество не может быть меньше резерва', 'Quantity cannot drop below reserved stock'],
+  branch_required: ['Olib ketish filiali tanlanmagan', 'Не выбран филиал самовывоза', 'Pickup branch is required'],
+  cannot_cancel: ['Buyurtmani endi bekor qilib bo\'lmaydi', 'Заказ больше нельзя отменить', 'The order can no longer be cancelled'],
+  cart_empty: ['Savatcha bo\'sh', 'Корзина пуста', 'Cart is empty'],
+  cash_order: ['Naqd buyurtma yetkazilganda to\'lanadi', 'Заказ с оплатой наличными оплачивается при получении', 'Cash orders are paid on delivery'],
+  duplicate_order: ['Buyurtma allaqachon yaratilmoqda', 'Заказ уже оформляется', 'Order is already being created'],
+  email_taken: ['Bu email bilan hisob mavjud', 'Аккаунт с таким email уже существует', 'An account with this email already exists'],
+  forbidden: ['Ruxsat yo\'q', 'Доступ запрещён', 'Forbidden'],
+  in_use: ['Ob\'ekt ishlatilmoqda, o\'chirib bo\'lmaydi; nofaol qiling', 'Объект используется и не может быть удалён; деактивируйте его', 'In use and cannot be deleted; deactivate it instead'],
+  invalid_credentials: ['Email yoki parol noto\'g\'ri', 'Неверный email или пароль', 'Wrong email or password'],
+  locked: ['Juda ko\'p noto\'g\'ri urinish. Keyinroq qayta urinib ko\'ring.', 'Слишком много неверных попыток. Попробуйте позже.', 'Too many failed attempts. Please try again later.'],
+  not_cash: ['Bu naqd buyurtma emas', 'Это не заказ с оплатой наличными', 'Not a cash order'],
+  not_found: ['Topilmadi', 'Не найдено', 'Not found'],
+  not_paid: ['Buyurtma to\'lanmagan', 'Заказ не оплачен', 'Order is not paid'],
+  order_closed: ['Buyurtma yopilgan', 'Заказ закрыт', 'Order is closed'],
+  order_not_found: ['Buyurtma topilmadi', 'Заказ не найден', 'Order not found'],
+  out_of_stock: ['Omborda yetarli mahsulot yo\'q', 'Недостаточно товара на складе', 'Not enough stock'],
+  promo_exhausted: ['Promokod limiti tugagan', 'Лимит использования промокода исчерпан', 'Promo code usage limit reached'],
+  promo_expired: ['Promokod faol emas', 'Промокод неактивен', 'Promo code is not active'],
+  promo_invalid: ['Promokod topilmadi', 'Промокод не найден', 'Promo code not found'],
+  promo_not_applicable: ['Promokod bu mahsulotlarga qo\'llanmaydi', 'Промокод не применим к этим товарам', 'Promo code does not apply to these items'],
+  promo_used: ['Siz bu promokoddan foydalangansiz', 'Вы уже использовали этот промокод', 'You already used this promo code'],
+  self_delete: ['O\'zingizni o\'chira olmaysiz', 'Нельзя деактивировать самого себя', 'You cannot deactivate yourself'],
+  tx_conflict: ['Boshqa tranzaksiya allaqachon yozilgan', 'Уже записана другая транзакция', 'A different transaction is already recorded'],
+  throttled: ['So\'rovlar juda ko\'p. Birozdan so\'ng urinib ko\'ring.', 'Слишком много запросов. Попробуйте чуть позже.', 'Too many requests. Please try again shortly.'],
+  validation_error: ['Kiritilgan ma\'lumotlar noto\'g\'ri', 'Введены неверные данные', 'Some of the entered data is invalid'],
+  unauthorized: ['Sessiya tugagan, qayta kiring', 'Сессия истекла, войдите снова', 'Session expired, please sign in again'],
+  not_authenticated: ['Sessiya tugagan, qayta kiring', 'Сессия истекла, войдите снова', 'Session expired, please sign in again'],
+  permission_denied: ['Bu amal uchun ruxsat yo\'q', 'Нет прав для этого действия', 'You do not have permission for this action'],
+}
+/** Localized text for a server error code; falls back to the given message. */
+export function errText(code: unknown, fallback: string): string {
+  const e = ERR[String(code)]
+  return e ? e[{ uz: 0, ru: 1, en: 2 }[getLang()]] : fallback
+}
+
+const COLORS: Record<string, [string, string]> = {
+  'Bej': ['Бежевый', 'Beige'],
+  'Burgundy': ['Бордовый', 'Burgundy'],
+  'Ko\'k': ['Синий', 'Blue'],
+  'Kulrang': ['Серый', 'Gray'],
+  'Oq': ['Белый', 'White'],
+  'Pushti': ['Розовый', 'Pink'],
+  'Qora': ['Чёрный', 'Black'],
+  'Qum': ['Песочный', 'Sand'],
+  'Yashil': ['Зелёный', 'Green'],
+  'Qizil': ['Красный', 'Red'],
+  'Sariq': ['Жёлтый', 'Yellow'],
+  'Jigarrang': ['Коричневый', 'Brown'],
+  'To\'q ko\'k': ['Тёмно-синий', 'Navy'],
+  'Moviy': ['Голубой', 'Light blue'],
+  'Binafsha': ['Фиолетовый', 'Purple'],
+  'Zaytun': ['Оливковый', 'Olive'],
+  'Krem': ['Кремовый', 'Cream'],
+  'Sut rang': ['Молочный', 'Ivory'],
+  'Havorang': ['Небесный', 'Sky blue'],
+  'To\'q yashil': ['Тёмно-зелёный', 'Dark green'],
+}
+/** Display name of a color (data keeps the Uzbek name). */
+export function colorLabel(name: string): string {
+  const l = getLang()
+  const e = COLORS[name]
+  return l === 'uz' || !e ? name : e[l === 'ru' ? 0 : 1]
 }
 
 export function getLang(): Lang {

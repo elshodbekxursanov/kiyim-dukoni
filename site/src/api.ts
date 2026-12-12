@@ -1,4 +1,4 @@
-import { getLang, t } from './i18n'
+import { errText, getLang, t } from './i18n'
 import { Product } from './types/index';
 
 const GUEST_KEY = 'velora_web_token';   // anonymous guest only (no personal data behind it)
@@ -49,7 +49,7 @@ export function refreshSession(): Promise<boolean> {
 async function authCall(path: string, body: unknown): Promise<AuthUser> {
   const r = await post(path, body);
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiError(r.status, data?.message || data?.error?.message || t('Xatolik yuz berdi'), data);
+  if (!r.ok) throw new ApiError(r.status, errText(data?.code, data?.message || data?.error?.message || t('Xatolik yuz berdi')), data);
   setSession(data);
   return data.user;
 }
@@ -95,7 +95,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   }
   if (r.status === 204) return undefined as T;
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiError(r.status, data?.error?.message || data?.message || data?.detail || t('Xatolik yuz berdi'), data);
+  if (!r.ok) throw new ApiError(r.status, errText(data?.code, data?.error?.message || data?.message || data?.detail || t('Xatolik yuz berdi')), data);
   return data as T;
 }
 
@@ -116,7 +116,7 @@ export function mapProduct(p: any): Product {
     category: GENDER[p.gender_group] || p.gender_group || 'unisex', subcategory: p.category_name || p.category_slug || '',
     image: images[0] || p.image || '', images: images.length ? images : [p.image].filter(Boolean),
     colors, sizes, description: p.description || '', shortDescription: (p.description || '').slice(0, 120),
-    features: (p.tags || []) as string[], rating: Number(p.rating) || 0, reviews: p.reviews_count || 0, inStock: stock > 0, stockCount: stock,
+    features: [p.material && `${t('Tarkib')}: ${p.material}`, p.brand_name && `${t('Brend')}: ${p.brand_name}`, p.season && `${t('Mavsum')}: ${p.season}`, p.size_chart && `${t("O'lchamlar")}: ${String(p.size_chart).replace(/\n/g, ' · ')}`].filter(Boolean) as string[], rating: Number(p.rating) || 0, reviews: p.reviews_count || 0, inStock: stock > 0, stockCount: stock,
     isNew: p.is_new, isBestSeller: p.is_bestseller, isSale: p.discount_percent > 0, isFeatured: p.is_featured,
     discount: p.discount_percent || undefined, tags: (p.tags || []) as string[], brand: p.brand_name || 'VELORA',
     material: p.material || '', careInstructions: String(p.care || '').split('\n').filter(Boolean), sku: p.sku,

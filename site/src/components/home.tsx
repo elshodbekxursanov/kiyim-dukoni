@@ -1,4 +1,4 @@
-import { t } from '../i18n'
+import { colorLabel, t } from '../i18n'
 import { AnimatePresence, motion } from 'framer-motion';
 import React, { useState, useEffect, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -224,7 +224,7 @@ export const ProductCard: React.FC<{ product: Product; index?: number }> = ({ pr
                 key={color.name}
                 className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
                 style={{ backgroundColor: color.hex }}
-                title={color.name}
+                title={colorLabel(color.name)}
               />
             ))}
           </div>

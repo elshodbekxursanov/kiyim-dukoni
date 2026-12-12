@@ -1,7 +1,7 @@
-import { t } from './i18n'
+import { ev, t } from './i18n'
 import { useEffect, useState } from 'react'
 import { api, can, dt, money, Me, Page } from './api'
-import { Drawer, Field, Modal, Pager, errMsg, useToast } from './ui'
+import { Drawer, Field, Modal, Pager, errMsg, useToast, fieldMsg } from './ui'
 
 /** Minimal generic CRUD table + form driven by a field schema. */
 export interface Col { k: string; label: string; type?: 'text' | 'number' | 'bool' | 'select' | 'datetime' | 'password'; options?: string[]; list?: boolean; render?: (r: any) => any; req?: boolean }
@@ -22,9 +22,9 @@ export function Crud({ title, path, cols, me, module, init = {}, paged = false, 
       {!rows.length && <div className="empty">{t('Bo\'sh')}</div>}</div>
     {paged && <Pager count={count} offset={offset} limit={20} onChange={setOffset} />}
     {edit && <Modal title={edit.id ? t('Tahrirlash') : t('Yangi')} onClose={() => setEdit(null)}><fieldset disabled={!w} style={{ border: 0, padding: 0, margin: 0 }}>
-      {cols.map(c => <Field key={c.k} label={c.label} error={errs[c.k] ? String(errs[c.k]) : undefined}>
+      {cols.map(c => <Field key={c.k} label={c.label} error={errs[c.k] ? fieldMsg(errs[c.k]) : undefined}>
         {c.type === 'bool' ? <input type="checkbox" checked={!!edit[c.k]} onChange={e => setEdit({ ...edit, [c.k]: e.target.checked })} />
-          : c.type === 'select' ? <select className="input" value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })}><option value="">—</option>{c.options!.map(o => <option key={o}>{o}</option>)}</select>
+          : c.type === 'select' ? <select className="input" value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })}><option value="">—</option>{c.options!.map(o => <option key={o} value={o}>{ev(o)}</option>)}</select>
             : <input className="input" type={c.type === 'datetime' ? 'datetime-local' : c.type === 'password' ? 'password' : c.type === 'number' ? 'number' : 'text'} value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })} />}</Field>)}
       {w && <div className="row"><button className="btn" onClick={save}>{t('Saqlash')}</button>{edit.id && canDelete && <button className="btn danger" onClick={async () => { if (confirm(t('O\'chirilsinmi?'))) { try { await api(`${path}${edit.id}/`, { method: 'DELETE' }); setEdit(null); load() } catch (e) { toast(errMsg(e), true) } } }}>{t('O\'chirish')}</button>}</div>}</fieldset></Modal>}</>
 }

@@ -1,4 +1,4 @@
-import { LANGS, getLang, setLang, t } from '../i18n'
+import { LANGS, colorLabel, getLang, setLang, t } from '../i18n'
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ShoppingBag, Search, Menu, X, Heart, Truck, ShieldCheck, RefreshCw, ArrowRight, Plus, Minus, Clock, MapPin, Phone, Mail, Instagram, Facebook, Twitter, Gift, Sparkles, Moon, Sun, Trash2, User as UserIcon } from 'lucide-react';
@@ -296,7 +296,7 @@ export const CartSidebar: React.FC = () => {
                   <img src={item.product.image} alt={item.product.title} className="w-20 h-20 rounded-lg object-cover" />
                   <div className="flex-1">
                     <h3 className="font-medium text-sm line-clamp-1">{item.product.title}</h3>
-                    <p className="text-xs text-gray-500">{item.selectedColor.name} / {item.selectedSize.name}</p>
+                    <p className="text-xs text-gray-500">{colorLabel(item.selectedColor.name)} / {item.selectedSize.name}</p>
                     <p className="text-brand-600 font-bold text-sm mt-1">{formatPrice(item.product.price)}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="w-6 h-6 rounded-full bg-white border flex items-center justify-center hover:bg-gray-100">

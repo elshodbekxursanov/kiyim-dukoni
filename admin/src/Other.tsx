@@ -1,4 +1,4 @@
-import { t } from './i18n'
+import { ev, t } from './i18n'
 import { useEffect, useState } from 'react'
 import { api, dt, money, Me, Page } from './api'
 import { Crud } from './Crud'
@@ -11,7 +11,7 @@ export function Customers() {
     <div className="row wrap" style={{ marginBottom: 14 }}><div className="tabs" style={{ margin: 0 }}>{[['', t('Hammasi')], ['new', t('Yangi')], ['active', t('Faol')], ['repeat', t('Takroriy')]].map(([k, l]) => <button key={k} className={'tab' + (seg === k ? ' on' : '')} onClick={() => { setSeg(k); setOffset(0) }}>{l}</button>)}</div>
       <input className="input" style={{ width: 240 }} placeholder={t('Ism / telefon / @username')} value={q} onChange={e => { setQ(e.target.value); setOffset(0) }} /></div>
     <div className="card" style={{ padding: 6 }}><table><thead><tr><th>{t('Mijoz')}</th><th>{t('Telefon')}</th><th>{t('Telegram')}</th><th>{t('Til')}</th><th>{t('Buyurtmalar')}</th><th>{t('Xarid summasi')}</th><th>{t('Segment')}</th><th>{t('Qo\'shilgan')}</th></tr></thead><tbody>
-      {d?.results.map(c => <tr key={c.id}><td><b>{`${c.first_name} ${c.last_name}`.trim() || '—'}</b></td><td>{c.phone || '—'}</td><td>{c.telegram_username ? '@' + c.telegram_username : c.telegram_id}</td><td>{c.language}</td><td>{c.orders_count}</td><td>{money(c.spent)}</td><td><Pill s={c.segment} /></td><td>{dt(c.joined)}</td></tr>)}</tbody></table>
+      {d?.results.map(c => <tr key={c.id}><td><b>{`${c.first_name} ${c.last_name}`.trim() || '—'}</b></td><td>{c.phone || '—'}</td><td>{c.telegram_username ? '@' + c.telegram_username : c.telegram_id}</td><td>{String(c.language).toUpperCase()}</td><td>{c.orders_count}</td><td>{money(c.spent)}</td><td><Pill s={c.segment} /></td><td>{dt(c.joined)}</td></tr>)}</tbody></table>
       {d && !d.results.length && <div className="empty">{t('Mijoz yo\'q')}</div>}</div>
     {d && <Pager count={d.count} offset={offset} limit={20} onChange={setOffset} />}</>
 }
@@ -42,7 +42,7 @@ export function Settings({ me }: { me: Me }) {
     {tab === 'branches' && <Crud key="b" title={t('Filiallar')} path="/admin/branches/" me={me} module="delivery" init={{ is_active: true }} cols={[{ k: 'name', label: t('Nomi') }, { k: 'address', label: t('Manzil') }, { k: 'phone', label: t('Telefon') }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
     {tab === 'warehouses' && <Crud key="w" title={t('Omborlar')} path="/admin/warehouses/" me={me} module="inventory" init={{ is_active: true }} cols={[{ k: 'name', label: t('Nomi') }, { k: 'code', label: t('Kod') }, { k: 'branch', label: t('Filial (id)'), type: 'number' }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
     {tab === 'tariffs' && <Crud key="t" title={t('Yetkazish tariflari')} path="/admin/tariffs/" me={me} module="delivery" init={{ is_active: true, fee: 25000 }} cols={[{ k: 'name', label: t('Nomi') }, { k: 'region', label: t('Hudud/shahar (bo\'sh = standart)') }, { k: 'fee', label: t('Narx'), type: 'number' }, { k: 'free_from', label: t('Bepul (dan)'), type: 'number' }, { k: 'eta_text', label: t('Muddat') }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
-    {tab === 'cats' && <Crud key="c" title={t('Kategoriyalar')} path="/admin/categories/" me={me} module="catalog" init={{ is_active: true, sort_order: 0 }} cols={[{ k: 'name_uz', label: t('Nomi (uz)') }, { k: 'name_ru', label: t('Nomi (ru)') }, { k: 'name_en', label: t('Nomi (en)'), list: false }, { k: 'slug', label: t('Slug') }, { k: 'parent', label: 'Ota (id)', type: 'number' }, { k: 'sort_order', label: t('Tartib'), type: 'number' }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
+    {tab === 'cats' && <Crud key="c" title={t('Kategoriyalar')} path="/admin/categories/" me={me} module="catalog" init={{ is_active: true, sort_order: 0 }} cols={[{ k: 'name_uz', label: t('Nomi (uz)') }, { k: 'name_ru', label: t('Nomi (ru)') }, { k: 'name_en', label: t('Nomi (en)'), list: false }, { k: 'slug', label: t('Slug') }, { k: 'parent', label: t('Ota (id)'), type: 'number' }, { k: 'sort_order', label: t('Tartib'), type: 'number' }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
     {tab === 'brands' && <Crud key="br" title={t('Brendlar')} path="/admin/brands/" me={me} module="catalog" init={{ is_active: true }} cols={[{ k: 'name', label: t('Nomi') }, { k: 'slug', label: t('Slug') }, { k: 'logo', label: t('Logo URL'), list: false }, { k: 'is_active', label: t('Faol'), type: 'bool' }]} />}
     {tab === 'audit' && <Audit />}</>
 }
@@ -51,6 +51,6 @@ function Audit() {
   const [d, setD] = useState<Page<any> | null>(null), [offset, setOffset] = useState(0), toast = useToast()
   useEffect(() => { api(`/admin/audit/?limit=30&offset=${offset}`).then(setD).catch(e => toast(errMsg(e), true)) }, [offset]) // eslint-disable-line
   return <><div className="card" style={{ padding: 6 }}><table><thead><tr><th>{t('Sana')}</th><th>{t('Xodim')}</th><th>{t('Amal')}</th><th>{t('Obyekt')}</th><th>{t('O\'zgarish')}</th><th>IP</th></tr></thead><tbody>
-    {d?.results.map(a => <tr key={a.id}><td>{dt(a.created_at)}</td><td>{a.actor_name}</td><td><span className="pill info">{a.action}</span></td><td>{a.object_type} #{a.object_id}</td><td className="sm mut">{a.before ? JSON.stringify(a.before) : ''} {a.after ? '→ ' + JSON.stringify(a.after) : ''}</td><td className="sm">{a.ip}</td></tr>)}</tbody></table></div>
+    {d?.results.map(a => <tr key={a.id}><td>{dt(a.created_at)}</td><td>{a.actor_name}</td><td><span className="pill info">{ev(a.action)}</span></td><td>{a.object_type} #{a.object_id}</td><td className="sm mut">{a.before ? JSON.stringify(a.before) : ''} {a.after ? '→ ' + JSON.stringify(a.after) : ''}</td><td className="sm">{a.ip}</td></tr>)}</tbody></table></div>
     {d && <Pager count={d.count} offset={offset} limit={30} onChange={setOffset} />}</>
 }

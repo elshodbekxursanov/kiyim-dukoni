@@ -1,4 +1,4 @@
-import { t } from '../i18n'
+import { colorLabel, t } from '../i18n'
 import React, { useState, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Filter, Grid3x3, List, Package } from 'lucide-react';
@@ -68,7 +68,7 @@ export const ShopPage: React.FC = () => {
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-2">
-            {category ? category.charAt(0).toUpperCase() + category.slice(1) : filter === 'new' ? t('Yangiliklar') : filter === 'sale' ? t('Chegirmalar') : t('Barcha mahsulotlar')}
+            {category ? (category.toLowerCase() === 'erkaklar' ? t('Erkaklar') : category.toLowerCase() === 'ayollar' ? t('Ayollar') : category.charAt(0).toUpperCase() + category.slice(1)) : filter === 'new' ? t('Yangiliklar') : filter === 'sale' ? t('Chegirmalar') : t('Barcha mahsulotlar')}
           </h1>
           <p className="text-gray-500">{filteredProducts.length} {t('ta mahsulot topildi')}</p>
         </div>
@@ -111,7 +111,7 @@ export const ShopPage: React.FC = () => {
                       onClick={() => setSelectedColors(prev => prev.includes(color) ? prev.filter(c => c !== color) : [...prev, color])}
                       className={`px-3 py-1 rounded-full text-xs border transition ${selectedColors.includes(color) ? 'bg-brand-600 text-white border-brand-600' : 'bg-white border-gray-300 hover:border-brand-600'}`}
                     >
-                      {color}
+                      {colorLabel(color)}
                     </button>
                   ))}
                 </div>

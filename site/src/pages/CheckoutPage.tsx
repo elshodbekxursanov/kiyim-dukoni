@@ -1,4 +1,4 @@
-import { t } from '../i18n'
+import { colorLabel, t } from '../i18n'
 import React, { useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingBag, ArrowRight, MapPin, User, CreditCard, Smartphone, DollarSign } from 'lucide-react';
@@ -160,7 +160,7 @@ export const CheckoutPage: React.FC = () => {
                     <img src={item.product.image} alt="" className="w-16 h-16 rounded-lg object-cover" />
                     <div className="flex-1">
                       <p className="text-sm font-medium line-clamp-1">{item.product.title}</p>
-                      <p className="text-xs text-gray-500">{item.selectedColor.name} / {item.selectedSize.name} × {item.quantity}</p>
+                      <p className="text-xs text-gray-500">{colorLabel(item.selectedColor.name)} / {item.selectedSize.name} × {item.quantity}</p>
                       <p className="text-sm font-bold text-brand-600">{formatPrice(item.product.price * item.quantity)}</p>
                     </div>
                   </div>
@@ -181,7 +181,7 @@ export const CheckoutPage: React.FC = () => {
                 <span className="text-brand-600">{formatPrice(totalPrice)}</span>
               </div>
               <Button type="submit" variant="primary" size="lg" className="w-full">
-                Buyurtma berish <ArrowRight className="w-5 h-5" />
+                {busy ? t('Kuting...') : t('Buyurtma berish')} <ArrowRight className="w-5 h-5" />
               </Button>
             </div>
           </div>

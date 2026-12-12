@@ -110,8 +110,9 @@ class ProductListSerializer(serializers.ModelSerializer):
         lang = request_lang(self.context.get("request"))
         if lang != "uz":  # translated text when present, else the Uzbek default
             data["name"] = getattr(o, "name_" + lang) or data["name"]
-            if "description" in data:
-                data["description"] = getattr(o, "description_" + lang) or data["description"]
+            for f in ("description", "material", "care"):
+                if f in data:
+                    data[f] = getattr(o, f + "_" + lang) or data[f]
         return data
 
     def get_category_name(self, o):
@@ -266,11 +267,16 @@ class AdminProductSerializer(serializers.ModelSerializer):
     variants = AdminVariantSerializer(many=True, required=False)
     images = ImageSerializer(many=True, required=False)
     category_name = serializers.CharField(source="category.name_uz", read_only=True)
+    category_names = serializers.SerializerMethodField()
     brand_name = serializers.CharField(source="brand.name", default="", read_only=True)
+
+    def get_category_names(self, o):
+        c = o.category
+        return {"uz": c.name_uz, "ru": c.name_ru or c.name_uz, "en": c.name_en or c.name_uz}
 
     class Meta:
         model = Product
-        fields = ["id", "name", "name_ru", "name_en", "description_ru", "description_en", "slug", "sku", "description", "base_price", "old_price", "status",
+        fields = ["id", "category_names", "name", "name_ru", "name_en", "description_ru", "description_en", "material_ru", "material_en", "care_ru", "care_en", "slug", "sku", "description", "base_price", "old_price", "status",
                   "gender_group", "season", "material", "care", "size_chart", "tags", "category", "category_name",
                   "brand", "brand_name", "is_new", "is_bestseller", "is_featured", "sold_count", "variants",
                   "images", "created_at"]

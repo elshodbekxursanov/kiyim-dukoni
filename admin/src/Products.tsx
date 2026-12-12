@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api, can, img, money, Me, Page } from './api'
-import { t } from './i18n'
-import { Field, Pager, Pill, errMsg, useToast } from './ui'
+import { ev, getLang, t } from './i18n'
+import { Field, Pager, Pill, errMsg, fieldMsg, useToast } from './ui'
 
 const LANGS = ['uz', 'ru', 'en'] as const
 type L = typeof LANGS[number]
 const nameKey = (l: L) => (l === 'uz' ? 'name' : 'name_' + l)
 const descKey = (l: L) => (l === 'uz' ? 'description' : 'description_' + l)
+const matKey = (l: L) => (l === 'uz' ? 'material' : 'material_' + l)
+const careKey = (l: L) => (l === 'uz' ? 'care' : 'care_' + l)
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '38', '39', '40', '41', '42', '43', '44', '45']
@@ -15,7 +17,7 @@ const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '38', '39', '40', '41', 
 const blank = {
   name: '', name_ru: '', name_en: '', description: '', description_ru: '', description_en: '',
   slug: '', sku: '', base_price: '', old_price: '', status: 'active', gender_group: 'unisex', season: '',
-  material: '', care: '', size_chart: '', tags: '', category: '', brand: '',
+  material: '', material_ru: '', material_en: '', care: '', care_ru: '', care_en: '', size_chart: '', tags: '', category: '', brand: '',
   is_new: false, is_bestseller: false, is_featured: false, variants: [] as any[], images: [] as any[],
 }
 
@@ -38,7 +40,7 @@ export default function Products({ me }: { me: Me }) {
       <input className="input" style={{ width: 260 }} placeholder={t('Nom yoki SKU')} value={q} onChange={e => { setOffset(0); setQ(e.target.value) }} />
       <select className="input" style={{ width: 160 }} value={status} onChange={e => { setOffset(0); setStatus(e.target.value) }}>
         <option value="">{t('Barchasi')}</option>
-        <option value="active">active</option><option value="draft">draft</option><option value="archived">archived</option>
+        <option value="active">{ev('active')}</option><option value="draft">{ev('draft')}</option><option value="archived">{ev('archived')}</option>
       </select>
     </div>
     <div className="card" style={{ padding: 6 }}>
@@ -50,7 +52,7 @@ export default function Products({ me }: { me: Me }) {
               <td><img className="thumb" src={img(p.images[0]?.url)} alt="" /></td>
               <td><b>{p.name}</b><div className="mut sm">{p.brand_name}</div></td>
               <td>{p.sku}</td>
-              <td>{p.category_name} <span className="mut sm">{p.gender_group}</span></td>
+              <td>{p.category_names?.[getLang()] || p.category_name} <span className="mut sm">{ev(p.gender_group)}</span></td>
               <td>{money(p.base_price)}</td>
               <td>{p.variants.reduce((s: number, v: any) => s + (v.stock || 0), 0)}</td>
               <td><Pill s={p.status} /></td>
@@ -86,7 +88,7 @@ export function ProductEditor({ me }: { me: Me }) {
   }, [id]) // eslint-disable-line
 
   const set = (k: string, v: any) => setP((o: any) => ({ ...o, [k]: v }))
-  const E = (k: string) => (errs[k] ? String(errs[k]) : undefined)
+  const E = (k: string) => (errs[k] ? fieldMsg(errs[k]) : undefined)
   const filled = (l: L) => !!(p?.[nameKey(l)] || '').trim()
 
   const upload = async (files: FileList | null) => {
@@ -178,8 +180,8 @@ export function ProductEditor({ me }: { me: Me }) {
           <section className="card sec">
             <h2>3. {t('Tarkib va parvarish')}</h2>
             <div className="row">
-              <div className="grow"><Field label={t('Tarkib')}><input className="input" value={p.material} onChange={e => set('material', e.target.value)} /></Field></div>
-              <div className="grow"><Field label={t('Parvarish')}><input className="input" value={p.care} onChange={e => set('care', e.target.value)} /></Field></div>
+              <div className="grow"><Field label={`${t('Tarkib')} (${lang.toUpperCase()})`}><input className="input" value={p[matKey(lang)] || ''} onChange={e => set(matKey(lang), e.target.value)} /></Field></div>
+              <div className="grow"><Field label={`${t('Parvarish')} (${lang.toUpperCase()})`}><input className="input" value={p[careKey(lang)] || ''} onChange={e => set(careKey(lang), e.target.value)} /></Field></div>
             </div>
             <Field label={t('O\'lcham jadvali')}><textarea className="input" rows={3} value={p.size_chart} onChange={e => set('size_chart', e.target.value)} /></Field>
             <Field label={t('Teglar (vergul bilan)')}><input className="input" value={p.tags} onChange={e => set('tags', e.target.value)} /></Field>
@@ -192,7 +194,7 @@ export function ProductEditor({ me }: { me: Me }) {
             <Field label={t('Kategoriya') + ' *'} error={E('category')}>
               <select className="input" value={p.category} onChange={e => set('category', Number(e.target.value))}>
                 <option value="">—</option>
-                {cats.map((c: any) => <option key={c.id} value={c.id}>{c.parent ? '— ' : ''}{c.name_uz}</option>)}
+                {cats.map((c: any) => <option key={c.id} value={c.id}>{c.parent ? '— ' : ''}{c['name_' + getLang()] || c.name_uz}</option>)}
               </select>
             </Field>
             <Field label={t('Brend')}>
@@ -203,11 +205,11 @@ export function ProductEditor({ me }: { me: Me }) {
             <div className="row">
               <div className="grow"><Field label={t('Jins')}>
                 <select className="input" value={p.gender_group} onChange={e => set('gender_group', e.target.value)}>
-                  <option value="men">{t('Erkaklar')}</option><option value="women">{t('Ayollar')}</option><option value="unisex">Unisex</option>
+                  <option value="men">{t('Erkaklar')}</option><option value="women">{t('Ayollar')}</option><option value="unisex">{ev('unisex')}</option>
                 </select></Field></div>
               <div className="grow"><Field label={t('Holat')}>
                 <select className="input" value={p.status} onChange={e => set('status', e.target.value)}>
-                  <option value="active">active</option><option value="draft">draft</option><option value="archived">archived</option>
+                  <option value="active">{ev('active')}</option><option value="draft">{ev('draft')}</option><option value="archived">{ev('archived')}</option>
                 </select></Field></div>
             </div>
             <Field label={t('Mavsum')}><input className="input" value={p.season} onChange={e => set('season', e.target.value)} /></Field>
