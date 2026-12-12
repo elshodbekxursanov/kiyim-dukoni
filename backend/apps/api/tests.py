@@ -267,10 +267,21 @@ class WebShopTests(Base):
         r = self.client.post("/api/v1/orders/", {
             "delivery_type": "COURIER", "payment_method": "cash", "contact_name": "Vali",
             "contact_phone": "+998901234567",
-            "address": {"city": "Toshkent", "street": "Amir Temur", "house": "5"}}, format="json",
-            HTTP_IDEMPOTENCY_KEY="web-1")
+            "address": {"city": "Toshkent", "street": "Amir Temur", "house": "5", "lat": 41.3111, "lng": 69.2797}},
+            format="json", HTTP_IDEMPOTENCY_KEY="web-1")
         self.assertEqual(r.status_code, 201, r.data)
-        self.assertEqual(Order.objects.get(pk=r.data["id"]).address_snapshot["city"], "Toshkent")
+        snap = Order.objects.get(pk=r.data["id"]).address_snapshot
+        self.assertEqual(snap["city"], "Toshkent")
+        self.assertEqual((snap["lat"], snap["lng"]), (41.3111, 69.2797))
+
+    def test_bad_coordinates_rejected(self):
+        self._guest()
+        self.client.post("/api/v1/cart/items/", {"variant": self.v.pk, "quantity": 1}, format="json")
+        r = self.client.post("/api/v1/orders/", {
+            "delivery_type": "COURIER", "payment_method": "cash", "contact_name": "Vali",
+            "contact_phone": "+998901234567", "address": {"city": "T", "street": "S", "lat": 999, "lng": 5}},
+            format="json", HTTP_IDEMPOTENCY_KEY="web-2")
+        self.assertEqual(r.status_code, 400)
 
     def test_each_guest_is_separate_user(self):
         a = self.client.post("/api/v1/auth/web/", {}, format="json").data["user"]["id"]

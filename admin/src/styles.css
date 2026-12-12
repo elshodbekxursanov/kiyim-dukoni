@@ -42,7 +42,7 @@ td{padding:11px 10px;border-bottom:1px solid #f0ebde;vertical-align:middle}tr.cl
 .langsw{display:flex;gap:4px;margin:10px 0}.langsw button{flex:1;padding:5px 0;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;cursor:pointer;font-size:12px}.langsw button.on{background:#fff;color:#111}
 /* tablet + phone: sidebar becomes a scrollable top bar */
 @media(max-width:1000px){
-.layout{grid-template-columns:1fr}
+.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.main{min-width:0}fieldset{min-width:0;max-width:100%}.grid2,.gen{grid-template-columns:minmax(0,1fr)}.main .row{flex-wrap:wrap}.main .row.grow,.main .grow{min-width:0}.input,select.input{min-width:0;max-width:100%}.tabs{flex-wrap:wrap}
 .side{position:sticky;top:0;z-index:40;height:auto;flex-direction:row;align-items:center;gap:4px;padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
 .side .logo{padding:0 10px 0 4px;font-size:18px;letter-spacing:4px}.side .logo small{display:none}
 .side a{margin:0;padding:8px 12px;flex:none}

@@ -31,6 +31,7 @@ class AddressSerializer(serializers.ModelSerializer):
     class Meta:
         model = Address
         fields = ["id", "title", "region", "city", "street", "house", "apartment", "comment", "lat", "lng"]
+        extra_kwargs = {"lat": {"min_value": -90, "max_value": 90}, "lng": {"min_value": -180, "max_value": 180}}
 
 
 class CategorySerializer(serializers.ModelSerializer):
