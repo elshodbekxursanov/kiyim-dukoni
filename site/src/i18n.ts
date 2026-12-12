@@ -216,6 +216,12 @@ const D: Record<string, [string, string]> = {
   'Mavsum': ['Сезон', 'Season'],
   'Hali sharhlar yo\'q': ['Отзывов пока нет', 'No reviews yet'],
   'Buyurtma berish': ['Оформить заказ', 'Place order'],
+  'Xaritada aniq joyni belgilang': ['Отметьте точное место на карте', 'Pin the exact spot on the map'],
+  'Mening joylashuvim': ['Моё местоположение', 'My location'],
+  'Joy belgilandi': ['Место отмечено', 'Location set'],
+  'Xaritani bosing yoki markerni suring': ['Нажмите на карту или перетащите маркер', 'Tap the map or drag the pin'],
+  'Joylashuvni aniqlab bo\'lmadi. Xaritadan qo\'lda belgilang.': ['Не удалось определить местоположение. Отметьте на карте вручную.', 'Could not detect location. Pin it on the map manually.'],
+  'Xaritada yetkazib berish joyini belgilang': ['Отметьте место доставки на карте', 'Pin the delivery spot on the map'],
 }
 
 const E: Record<string, [string, string, string]> = {

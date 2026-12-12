@@ -6,11 +6,13 @@ import { Button } from '../components/ui';
 import { useCart, useUI } from '../context/index';
 import { formatPrice } from '../utils/format';
 import { api } from '../api';
+import { MapPicker, Point } from '../components/MapPicker';
 
 export const CheckoutPage: React.FC = () => {
   const { items, totalPrice, clearCart } = useCart();
   const { addToast } = useUI();
   const navigate = useNavigate();
+  const [point, setPoint] = useState<Point | null>(null);
   const [formData, setFormData] = useState({
     name: '', phone: '', address: '', city: t('Toshkent'), payment: 'cash', comment: ''
   });
@@ -21,6 +23,7 @@ export const CheckoutPage: React.FC = () => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    if (!point) { addToast({ type: 'error', message: t('Xaritada yetkazib berish joyini belgilang') }); return; }
     setBusy(true);
     try {
       // 1) mirror the browser cart into the server cart (server re-prices everything)
@@ -36,7 +39,7 @@ export const CheckoutPage: React.FC = () => {
         body: {
           delivery_type: 'COURIER', payment_method: formData.payment, contact_name: formData.name,
           contact_phone: formData.phone, comment: formData.comment,
-          address: { city: formData.city, street: formData.address },
+          address: { city: formData.city, street: formData.address, lat: point?.lat, lng: point?.lng },
         },
       });
       // 3) online payment
@@ -108,6 +111,7 @@ export const CheckoutPage: React.FC = () => {
                     <option key={c}>{c}</option>
                   ))}
                 </select>
+                <MapPicker city={formData.city} value={point} onChange={setPoint} />
                 <input
                   type="text"
                   placeholder={t('Manzil')}

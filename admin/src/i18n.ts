@@ -223,6 +223,7 @@ const D: Record<string, [string, string]> = {
   'Manzil (uz)': ['Адрес (uz)', 'Address (uz)'],
   'Manzil (ru)': ['Адрес (ru)', 'Address (ru)'],
   'Manzil (en)': ['Адрес (en)', 'Address (en)'],
+  'Xaritada ko\'rish': ['Посмотреть на карте', 'View on map'],
 }
 
 const E: Record<string, [string, string, string]> = {

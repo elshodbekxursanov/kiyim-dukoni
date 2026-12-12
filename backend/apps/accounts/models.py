@@ -88,4 +88,5 @@ class Address(models.Model):
 
     def snapshot(self):
         return {"title": self.title, "region": self.region, "city": self.city, "street": self.street,
-                "house": self.house, "apartment": self.apartment, "comment": self.comment}
+                "house": self.house, "apartment": self.apartment, "comment": self.comment,
+                "lat": self.lat, "lng": self.lng}
