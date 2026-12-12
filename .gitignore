@@ -9,3 +9,5 @@ backend/media/
 backend/staticfiles/
 .admin_pw.txt
 .claude/settings.local.json
+handoff/velora-frontend.zip
+handoff/velora-frontend.txt

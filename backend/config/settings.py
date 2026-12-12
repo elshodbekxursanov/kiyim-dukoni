@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.payments",
     "apps.delivery",
     "apps.promotions",
+    "apps.feedback",
     "apps.notifications",
     "apps.analytics",
     "apps.audit",
@@ -78,6 +79,8 @@ AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
 ]
 LANGUAGE_CODE = "uz"
 TIME_ZONE = "UTC"  # stored in UTC; UIs render Asia/Tashkent
@@ -97,20 +100,39 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "apps.api.errors.exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"auth": "30/min", "orders": "30/min", "promo": "30/min", "admin_login": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"auth": "30/min", "orders": "30/min", "promo": "30/min", "admin_login": "10/min",
+                               "login": "10/min", "register": "10/min", "refresh": "60/min", "reviews": "10/min", "contact": "10/min", "newsletter": "10/min"},
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
 }
 SPECTACULAR_SETTINGS = {"TITLE": "VELORA API", "VERSION": "1.0", "SERVE_INCLUDE_SCHEMA": False}
 
 CORS_ALLOW_ALL_ORIGINS = env_bool("CORS_ALLOW_ALL", DEBUG)
 CORS_ALLOWED_ORIGINS = [o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o]
-CORS_ALLOW_HEADERS = ["authorization", "content-type", "idempotency-key", "accept"]
+CORS_ALLOW_HEADERS = ["authorization", "content-type", "idempotency-key", "accept", "x-requested-with"]
 
 # --- Telegram / payments / business rules ---
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_AUTH_MAX_AGE = int(os.environ.get("TELEGRAM_AUTH_MAX_AGE", 86400))
 ALLOW_DEV_AUTH = env_bool("ALLOW_DEV_AUTH", False)   # "dev:<id>" initData, never in production
 CUSTOMER_TOKEN_TTL_HOURS = 24 * 7
+# JWT (web accounts): short access token in memory + rotating refresh token in an httpOnly cookie
+JWT_SIGNING_KEY = os.environ.get("JWT_SIGNING_KEY") or SECRET_KEY
+JWT_ACCESS_MINUTES = int(os.environ.get("JWT_ACCESS_MINUTES", "15"))
+JWT_REFRESH_DAYS = int(os.environ.get("JWT_REFRESH_DAYS", "30"))
+REFRESH_COOKIE = "velora_rt"
+LOGIN_MAX_FAILURES = 5
+LOGIN_LOCK_MINUTES = 15
+# transport / browser hardening
+X_FRAME_OPTIONS = "DENY"
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    if JWT_SIGNING_KEY == "dev-insecure-change-me":
+        raise RuntimeError("JWT_SIGNING_KEY / SECRET_KEY must be set in production")
 STAFF_TOKEN_TTL_HOURS = 12
 PAYMENT_SECRETS = {
     "click": os.environ.get("CLICK_SECRET", ""),

@@ -15,6 +15,7 @@ from apps.accounts.models import Address, AuthToken, User
 from apps.accounts.permissions import IsCustomer
 from apps.accounts.telegram import TelegramAuthError, verify_init_data
 from apps.cart.models import Cart, CartItem, WishlistItem
+from apps.feedback.models import Review
 from apps.catalog.models import Brand, Category, Product, ProductVariant
 from apps.delivery.models import Branch
 from apps.inventory.service import total_available
@@ -60,6 +61,27 @@ class TelegramAuthView(APIView):
             user.save(update_fields=["password"])
         token = AuthToken.issue(user, "customer", settings.CUSTOMER_TOKEN_TTL_HOURS)
         return Response({"token": token.key, "user": S.UserSerializer(user).data, "new": created})
+
+
+class WebGuestAuthView(APIView):
+    """Anonymous web-shop session: creates a guest customer (negative telegram_id = not a Telegram user)."""
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_scope = "auth"
+
+    def post(self, request):
+        import secrets
+        for _ in range(5):
+            gid = -(secrets.randbelow(10**12) + 10**7)
+            if not User.objects.filter(telegram_id=gid).exists():
+                break
+        user = User.objects.create(
+            telegram_id=gid, username=f"web{-gid}", first_name=str(request.data.get("name", ""))[:100],
+            phone=str(request.data.get("phone", ""))[:20], language="uz")
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+        token = AuthToken.issue(user, "customer", settings.CUSTOMER_TOKEN_TTL_HOURS)
+        return Response({"token": token.key, "user": S.UserSerializer(user).data, "new": True})
 
 
 class MeView(generics.RetrieveUpdateAPIView):
@@ -169,13 +191,16 @@ SORTS = {"new": "-created_at", "popular": "-sold_count", "price_asc": "base_pric
 
 def product_qs():
     return (Product.objects.filter(status="active").select_related("brand", "category")
-            .prefetch_related("images", "variants__inventory__warehouse"))
+            .prefetch_related("images", "reviews", "variants__inventory__warehouse"))
 
 
 class ProductList(generics.ListAPIView):
     permission_classes = [AllowAny]
-    serializer_class = S.ProductListSerializer
     filterset_class = ProductFilter
+
+    def get_serializer_class(self):  # ?full=1 -> variants/images/description for the web shop
+        full = self.request.query_params.get("full") == "1"
+        return S.ProductDetailSerializer if full else S.ProductListSerializer
 
     def get_queryset(self):
         qs = product_qs()
@@ -199,6 +224,66 @@ class RelatedProducts(generics.ListAPIView):
     def get_queryset(self):
         p = generics.get_object_or_404(Product, pk=self.kwargs["pk"])
         return product_qs().filter(category=p.category).exclude(pk=p.pk)[:8]
+
+
+class ProductReviews(generics.ListCreateAPIView):
+    pagination_class = None
+    serializer_class = S.ReviewSerializer
+    throttle_scope = "reviews"
+
+    def get_permissions(self):
+        return [IsCustomer()] if self.request.method == "POST" else [AllowAny()]
+
+    def get_queryset(self):
+        return Review.objects.filter(product_id=self.kwargs["pk"], is_approved=True)[:100]
+
+    def create(self, request, *args, **kwargs):
+        p = generics.get_object_or_404(Product, pk=kwargs["pk"], status="active")
+        s = S.ReviewSerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        name = (s.validated_data.get("author_name") or request.user.first_name or "Mijoz").strip()[:80]
+        r, _ = Review.objects.update_or_create(  # one review per customer per product
+            product=p, user=request.user,
+            defaults={"author_name": name, "rating": s.validated_data["rating"],
+                      "title": s.validated_data.get("title", ""), "comment": s.validated_data["comment"]})
+        return Response(S.ReviewSerializer(r).data, status=201)
+
+
+class FeaturedReviews(generics.ListAPIView):
+    permission_classes = [AllowAny]
+    pagination_class = None
+    serializer_class = S.ReviewSerializer
+
+    def get_queryset(self):
+        return Review.objects.filter(is_approved=True, rating__gte=4)[:6]
+
+
+class ContactCreate(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_scope = "contact"
+
+    def post(self, request):
+        s = S.ContactMessageSerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        if not (s.validated_data.get("email") or s.validated_data.get("phone")):
+            raise ApiError("validation_error", "Email or phone is required", 400)
+        s.save()
+        return Response({"ok": True}, status=201)
+
+
+class NewsletterSubscribe(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_scope = "newsletter"
+
+    def post(self, request):
+        s = S.SubscriberSerializer(data={"email": str(request.data.get("email", "")).strip().lower()})
+        if not s.is_valid() and "unique" not in str(s.errors):
+            raise ApiError("validation_error", "Invalid email", 400)
+        if s.is_valid():
+            s.save()
+        return Response({"ok": True}, status=201)  # same answer for repeats: no subscriber enumeration
 
 
 # ---------- cart ----------
@@ -368,7 +453,13 @@ class OrderCreate(APIView):
         s = S.OrderCreateSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         key = request.headers.get("Idempotency-Key") or request.data.get("idempotency_key")
-        order, created = services.create_order(request.user, s.validated_data, key)
+        data = dict(s.validated_data)
+        inline = request.data.get("address")
+        if data["delivery_type"] == "COURIER" and not data.get("address_id") and isinstance(inline, dict):
+            a = S.AddressSerializer(data=inline)
+            a.is_valid(raise_exception=True)
+            data["address_id"] = a.save(user=request.user).pk
+        order, created = services.create_order(request.user, data, key)
         return Response(S.OrderSerializer(order).data, status=201 if created else 200)
 
 

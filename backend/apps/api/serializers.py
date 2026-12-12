@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from apps.accounts.models import Address, StaffProfile, User
 from apps.audit.models import AuditLog
+from apps.feedback.models import ContactMessage, NewsletterSubscriber, Review
 from apps.catalog.models import Brand, Category, Product, ProductImage, ProductVariant
 from apps.delivery.models import Branch, DeliveryTariff
 from apps.inventory.models import Inventory, InventoryMovement, Warehouse
@@ -37,7 +38,7 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ["id", "parent", "name_uz", "name_ru", "slug", "sort_order", "is_active", "children"]
+        fields = ["id", "parent", "name_uz", "name_ru", "name_en", "slug", "sort_order", "is_active", "children"]
 
     def get_children(self, obj):
         kids = [c for c in obj.children.all() if c.is_active]
@@ -79,18 +80,54 @@ class VariantSerializer(serializers.ModelSerializer):
         return variant_available(obj)
 
 
+def request_lang(request):
+    """uz (default) | ru | en, from ?lang= or Accept-Language."""
+    if request is None:
+        return "uz"
+    raw = request.query_params.get("lang") or request.headers.get("Accept-Language", "")
+    code = raw.strip().lower()[:2]
+    return code if code in ("ru", "en") else "uz"
+
+
 class ProductListSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
     brand_name = serializers.CharField(source="brand.name", default="", read_only=True)
     colors = serializers.SerializerMethodField()
     in_stock = serializers.SerializerMethodField()
     discount_percent = serializers.SerializerMethodField()
+    rating = serializers.SerializerMethodField()
+    reviews_count = serializers.SerializerMethodField()
+    category_name = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
-        fields = ["id", "name", "slug", "sku", "base_price", "old_price", "discount_percent", "gender_group",
+        fields = ["id", "name", "category_name", "slug", "sku", "base_price", "old_price", "discount_percent", "gender_group",
                   "category", "brand", "brand_name", "image", "colors", "in_stock", "is_new", "is_bestseller",
-                  "is_featured"]
+                  "is_featured", "rating", "reviews_count"]
+
+    def to_representation(self, o):
+        data = super().to_representation(o)
+        lang = request_lang(self.context.get("request"))
+        if lang != "uz":  # translated text when present, else the Uzbek default
+            data["name"] = getattr(o, "name_" + lang) or data["name"]
+            if "description" in data:
+                data["description"] = getattr(o, "description_" + lang) or data["description"]
+        return data
+
+    def get_category_name(self, o):
+        lang = request_lang(self.context.get("request"))
+        c = o.category
+        return (getattr(c, "name_" + lang, "") if lang != "uz" else c.name_uz) or c.name_uz
+
+    def _approved(self, o):
+        return [r.rating for r in o.reviews.all() if r.is_approved]
+
+    def get_rating(self, o):
+        r = self._approved(o)
+        return round(sum(r) / len(r), 1) if r else 0
+
+    def get_reviews_count(self, o):
+        return len(self._approved(o))
 
     def get_image(self, o):
         imgs = list(o.images.all())
@@ -198,15 +235,27 @@ class TariffSerializer(serializers.ModelSerializer):
 
 
 # ---------- admin ----------
+def _create_variant(product, data):
+    qty = data.pop("initial_stock", 0) or 0
+    v = ProductVariant.objects.create(product=product, **data)
+    wh = Warehouse.objects.filter(is_active=True).order_by("id").first()
+    if qty and wh:
+        Inventory.objects.create(variant=v, warehouse=wh, quantity=qty)
+        InventoryMovement.objects.create(variant=v, warehouse=wh, type="IN", quantity=qty, note="Initial stock")
+    return v
+
+
 class AdminVariantSerializer(serializers.ModelSerializer):
     id = serializers.IntegerField(required=False)
     stock = serializers.SerializerMethodField()
     price = serializers.DecimalField(max_digits=14, decimal_places=0, read_only=True)
+    # write-only: stock for a NEW variant, put into the first active warehouse (later changes: Inventory section)
+    initial_stock = serializers.IntegerField(write_only=True, required=False, min_value=0, max_value=100000)
 
     class Meta:
         model = ProductVariant
         fields = ["id", "sku", "color", "color_hex", "size", "barcode", "weight_g", "price_override", "price",
-                  "is_active", "stock"]
+                  "is_active", "stock", "initial_stock"]
         extra_kwargs = {"sku": {"validators": []}}  # uniqueness enforced in create/update (nested update)
 
     def get_stock(self, o):
@@ -221,7 +270,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ["id", "name", "slug", "sku", "description", "base_price", "old_price", "status",
+        fields = ["id", "name", "name_ru", "name_en", "description_ru", "description_en", "slug", "sku", "description", "base_price", "old_price", "status",
                   "gender_group", "season", "material", "care", "size_chart", "tags", "category", "category_name",
                   "brand", "brand_name", "is_new", "is_bestseller", "is_featured", "sold_count", "variants",
                   "images", "created_at"]
@@ -248,7 +297,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
         p = Product.objects.create(**validated)
         for v in variants:
             v.pop("id", None)
-            ProductVariant.objects.create(product=p, **v)
+            _create_variant(p, v)
         for n, im in enumerate(images):
             ProductImage.objects.create(product=p, **{**im, "sort_order": im.get("sort_order", n)})
         return p
@@ -266,12 +315,13 @@ class AdminProductSerializer(serializers.ModelSerializer):
                 if vid:
                     obj = inst.variants.filter(pk=vid).first()
                     if obj:
+                        v.pop("initial_stock", None)
                         for k, val in v.items():
                             setattr(obj, k, val)
                         obj.save()
                         keep.append(obj.pk)
                         continue
-                keep.append(ProductVariant.objects.create(product=inst, **v).pk)
+                keep.append(_create_variant(inst, v).pk)
             # variants referenced by orders/inventory are deactivated rather than deleted
             for old in inst.variants.exclude(pk__in=keep):
                 old.is_active = False
@@ -406,3 +456,40 @@ class AuditSerializer(serializers.ModelSerializer):
 
     def get_actor_name(self, o):
         return o.actor.username if o.actor else ""
+
+
+class ReviewSerializer(serializers.ModelSerializer):
+    author_name = serializers.CharField(max_length=80, required=False, allow_blank=True)
+
+    class Meta:
+        model = Review
+        fields = ["id", "product", "author_name", "rating", "title", "comment", "created_at", "is_approved"]
+        read_only_fields = ["id", "product", "created_at", "is_approved"]
+
+    def validate_rating(self, v):
+        if not 1 <= v <= 5:
+            raise serializers.ValidationError("Rating must be 1..5")
+        return v
+
+
+class AdminReviewSerializer(serializers.ModelSerializer):
+    product_name = serializers.CharField(source="product.name", read_only=True)
+
+    class Meta:
+        model = Review
+        fields = ["id", "product", "product_name", "author_name", "rating", "title", "comment", "is_approved",
+                  "created_at"]
+        read_only_fields = ["product", "author_name", "rating", "title", "comment", "created_at"]
+
+
+class ContactMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactMessage
+        fields = ["id", "name", "email", "phone", "message", "is_processed", "created_at"]
+        read_only_fields = ["id", "is_processed", "created_at"]
+
+
+class SubscriberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = NewsletterSubscriber
+        fields = ["id", "email", "created_at"]

@@ -19,6 +19,7 @@ from apps.accounts.models import AuthToken, User
 from apps.accounts.permissions import ROLE_PERMS, IsStaff
 from apps.audit.models import AuditLog
 from apps.audit.service import log as audit
+from apps.feedback.models import ContactMessage, NewsletterSubscriber, Review
 from apps.catalog.models import Brand, Category, Product
 from apps.delivery.models import Branch, DeliveryTariff
 from apps.inventory import service as inv_service
@@ -373,3 +374,24 @@ class AnalyticsView(APIView):
                            "size": i.variant.size, "warehouse": i.warehouse.code, "available": i.available}
                           for i in low],
         })
+
+
+class ReviewAdmin(AuditedViewSet):
+    perm_module = "marketing"
+    serializer_class = S.AdminReviewSerializer
+    queryset = Review.objects.select_related("product").all()
+    http_method_names = ["get", "patch", "delete", "head", "options"]
+
+
+class ContactAdmin(AuditedViewSet):
+    perm_module = "marketing"
+    serializer_class = S.ContactMessageSerializer
+    queryset = ContactMessage.objects.all()
+    http_method_names = ["get", "patch", "delete", "head", "options"]
+
+
+class SubscriberAdmin(AuditedViewSet):
+    perm_module = "marketing"
+    serializer_class = S.SubscriberSerializer
+    queryset = NewsletterSubscriber.objects.all()
+    http_method_names = ["get", "delete", "head", "options"]

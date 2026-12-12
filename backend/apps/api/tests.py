@@ -30,6 +30,8 @@ def make_init(user_id=42, bot=BOT, age=0, tamper=False):
 
 class Base(APITestCase):
     def setUp(self):
+        from django.core.cache import cache
+        cache.clear()  # throttle counters must not leak between tests
         cat = Category.objects.create(name_uz="K", name_ru="K", slug="k")
         self.p = Product.objects.create(category=cat, name="Tee", slug="tee", sku="T1", base_price=100000)
         self.v = ProductVariant.objects.create(product=self.p, sku="T1-B-M", color="B", size="M")
@@ -240,3 +242,199 @@ class AdminTests(Base):
         self.assertEqual(ProductVariant.objects.get(pk=self.v.pk).size, "L")
         r["variants"].append({"sku": "T1-B-XL", "color": "B", "size": "XXL", "is_active": True})
         self.assertEqual(self.client.put(f"/api/v1/admin/products/{self.p.id}/", r, format="json").status_code, 400)
+
+
+class WebShopTests(Base):
+    def _guest(self):
+        r = self.client.post("/api/v1/auth/web/", {"name": "Vali"}, format="json")
+        self.assertEqual(r.status_code, 200)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + r.data["token"])
+        return r
+
+    def test_guest_can_cart_and_order_with_inline_address(self):
+        self._guest()
+        r = self.client.post("/api/v1/cart/items/", {"variant": self.v.pk, "quantity": 2}, format="json")
+        self.assertIn(r.status_code, (200, 201), r.data)
+        r = self.client.post("/api/v1/orders/", {
+            "delivery_type": "COURIER", "payment_method": "cash", "contact_name": "Vali",
+            "contact_phone": "+998901234567",
+            "address": {"city": "Toshkent", "street": "Amir Temur", "house": "5"}}, format="json",
+            HTTP_IDEMPOTENCY_KEY="web-1")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertEqual(Order.objects.get(pk=r.data["id"]).address_snapshot["city"], "Toshkent")
+
+    def test_each_guest_is_separate_user(self):
+        a = self.client.post("/api/v1/auth/web/", {}, format="json").data["user"]["id"]
+        b = self.client.post("/api/v1/auth/web/", {}, format="json").data["user"]["id"]
+        self.assertNotEqual(a, b)
+
+    def test_product_list_full_has_variants(self):
+        r = self.client.get("/api/v1/products/?full=1")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("variants", r.data["results"][0])
+        self.assertNotIn("variants", self.client.get("/api/v1/products/").data["results"][0])
+
+
+class FeedbackTests(Base):
+    def _login(self):
+        r = self.client.post("/api/v1/auth/web/", {"name": "Vali"}, format="json")
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + r.data["token"])
+
+    def test_review_flow_and_rating(self):
+        r = self.client.post(f"/api/v1/products/{self.p.pk}/reviews/", {"rating": 5, "comment": "Zo'r"}, format="json")
+        self.assertEqual(r.status_code, 401)  # login required
+        self._login()
+        r = self.client.post(f"/api/v1/products/{self.p.pk}/reviews/",
+                             {"rating": 4, "comment": "Yaxshi", "author_name": "Vali"}, format="json")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.client.post(f"/api/v1/products/{self.p.pk}/reviews/", {"rating": 5, "comment": "Yangilandi"}, format="json")
+        lst = self.client.get(f"/api/v1/products/{self.p.pk}/reviews/").data
+        self.assertEqual(len(lst), 1)  # same customer updates, no duplicates
+        prod = self.client.get(f"/api/v1/products/{self.p.pk}/").data
+        self.assertEqual((prod["rating"], prod["reviews_count"]), (5.0, 1))
+        self.assertEqual(self.client.post(f"/api/v1/products/{self.p.pk}/reviews/", {"rating": 9, "comment": "x"}, format="json").status_code, 400)
+
+    def test_contact_and_newsletter(self):
+        self.assertEqual(self.client.post("/api/v1/contact/", {"name": "A", "message": "hi"}, format="json").status_code, 400)
+        self.assertEqual(self.client.post("/api/v1/contact/", {"name": "A", "phone": "+998901112233", "message": "hi"}, format="json").status_code, 201)
+        for _ in range(2):  # repeat gives the same answer
+            self.assertEqual(self.client.post("/api/v1/newsletter/", {"email": "a@b.uz"}, format="json").status_code, 201)
+        self.assertEqual(self.client.post("/api/v1/newsletter/", {"email": "bad"}, format="json").status_code, 400)
+
+
+class AccountSecurityTests(Base):
+    H = {"HTTP_X_REQUESTED_WITH": "velora"}
+    PW = "Qora-Ot-2026!x"
+
+    def _register(self, email="vali@example.com", pw=None):
+        return self.client.post("/api/v1/auth/register/", {"email": email, "password": pw or self.PW,
+                                "first_name": "Vali"}, format="json")
+
+    def test_register_login_and_use_access_token(self):
+        r = self._register()
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertIn("velora_rt", r.cookies)
+        self.assertTrue(r.cookies["velora_rt"]["httponly"])
+        self.assertEqual(r.cookies["velora_rt"]["samesite"], "Strict")
+        self.assertNotIn("refresh", r.data)  # refresh token never appears in the JSON body
+        self.assertNotIn("password", str(r.data["user"]))
+        self.client.cookies.clear()
+        r = self.client.post("/api/v1/auth/login/", {"email": "VALI@example.com", "password": self.PW}, format="json")
+        self.assertEqual(r.status_code, 200)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + r.data["access"])
+        self.assertEqual(self.client.get("/api/v1/me/").status_code, 200)
+        self.assertEqual(self.client.post("/api/v1/cart/items/", {"variant": self.v.pk, "quantity": 1},
+                                          format="json").status_code, 200 if False else 201)
+
+    def test_password_policy_and_duplicate_email(self):
+        for bad in ("short1", "password123", "12345678901", "vali@example.com"):
+            self.assertEqual(self._register(pw=bad).status_code, 400, bad)
+        self.assertEqual(self._register().status_code, 201)
+        self.assertEqual(self._register("Vali@Example.com").status_code, 400)  # case-insensitive unique
+
+    def test_login_is_generic_and_locks_after_failures(self):
+        self._register()
+        unknown = self.client.post("/api/v1/auth/login/", {"email": "no@x.uz", "password": "whatever1"}, format="json")
+        wrong = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json")
+        self.assertEqual((unknown.status_code, wrong.status_code), (401, 401))
+        self.assertEqual(unknown.data["message"], wrong.data["message"])  # no account enumeration
+        for _ in range(4):
+            self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json")
+        ok = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": self.PW}, format="json")
+        self.assertEqual(ok.status_code, 429)  # locked even with the right password
+
+    def test_staff_cannot_use_customer_login(self):
+        u = User.objects.create(username="boss", email="boss@x.uz", is_staff=True)
+        u.set_password(self.PW); u.save()
+        StaffProfile.objects.create(user=u, role="admin")
+        r = self.client.post("/api/v1/auth/login/", {"email": "boss@x.uz", "password": self.PW}, format="json")
+        self.assertEqual(r.status_code, 401)
+
+    def test_refresh_rotates_and_requires_header(self):
+        self._register()
+        self.assertEqual(self.client.post("/api/v1/auth/refresh/", format="json").status_code, 403)  # no CSRF header
+        old = self.client.cookies["velora_rt"].value
+        r = self.client.post("/api/v1/auth/refresh/", format="json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        self.assertNotEqual(self.client.cookies["velora_rt"].value, old)  # rotated
+        self.assertTrue(r.data["access"])
+
+    def test_replayed_refresh_token_revokes_family(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        from apps.accounts.models import RefreshToken
+        self._register()
+        old = self.client.cookies["velora_rt"].value
+        self.client.post("/api/v1/auth/refresh/", format="json", **self.H)  # legit rotation
+        RefreshToken.objects.filter(revoked_at__isnull=False).update(revoked_at=timezone.now() - timedelta(minutes=5))
+        self.client.cookies["velora_rt"] = old  # attacker replays the stolen, already-used token
+        self.assertEqual(self.client.post("/api/v1/auth/refresh/", format="json", **self.H).status_code, 401)
+        self.assertFalse(RefreshToken.objects.filter(revoked_at__isnull=True).exists())  # whole family dead
+
+    def test_logout_revokes_refresh(self):
+        self._register()
+        tok = self.client.cookies["velora_rt"].value
+        self.assertEqual(self.client.post("/api/v1/auth/logout/", format="json", **self.H).status_code, 204)
+        self.client.cookies["velora_rt"] = tok
+        self.assertEqual(self.client.post("/api/v1/auth/refresh/", format="json", **self.H).status_code, 401)
+
+    def test_forged_and_expired_jwt_rejected(self):
+        import jwt as pyjwt
+        from django.test import override_settings
+        r = self._register()
+        user_id = r.data["user"]["id"]
+        for forged in (
+            pyjwt.encode({"sub": str(user_id), "typ": "access", "iss": "velora", "iat": 1, "exp": 9999999999}, "", algorithm="none"),
+            pyjwt.encode({"sub": str(user_id), "typ": "access", "iss": "velora", "iat": 1, "exp": 9999999999, "tv": 0}, "wrong-key", algorithm="HS256"),
+            r.data["access"][:-3] + "abc",
+        ):
+            self.client.credentials(HTTP_AUTHORIZATION="Bearer " + forged)
+            self.assertEqual(self.client.get("/api/v1/me/").status_code, 401)
+        with override_settings(JWT_ACCESS_MINUTES=-1):
+            from apps.accounts.jwt_tokens import issue_access
+            self.client.credentials(HTTP_AUTHORIZATION="Bearer " + issue_access(User.objects.get(pk=user_id)))
+            self.assertEqual(self.client.get("/api/v1/me/").status_code, 401)
+
+    def test_password_change_kills_other_sessions(self):
+        r = self._register()
+        old_access = r.data["access"]
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + old_access)
+        bad = self.client.post("/api/v1/auth/password/", {"current_password": "nope", "new_password": "Yangi-Parol-77!x"}, format="json")
+        self.assertEqual(bad.status_code, 400)
+        ok = self.client.post("/api/v1/auth/password/", {"current_password": self.PW, "new_password": "Yangi-Parol-77!x"}, format="json")
+        self.assertEqual(ok.status_code, 200)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + old_access)  # token issued before the change
+        self.assertEqual(self.client.get("/api/v1/me/").status_code, 401)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + ok.data["access"])
+        self.assertEqual(self.client.get("/api/v1/me/").status_code, 200)
+
+
+class I18nTests(Base):
+    def test_product_text_follows_lang_with_fallback(self):
+        self.p.name_ru = "Футболка"; self.p.description = "uz tavsif"; self.p.description_en = "en text"; self.p.save()
+        g = lambda q: self.client.get("/api/v1/products/?full=1" + q).data["results"][0]
+        self.assertEqual(g("")["name"], "Tee")
+        self.assertEqual(g("&lang=ru")["name"], "Футболка")
+        self.assertEqual(g("&lang=en")["name"], "Tee")  # no EN name -> Uzbek fallback
+        self.assertEqual(g("&lang=en")["description"], "en text")
+        self.assertEqual(g("&lang=ru")["description"], "uz tavsif")
+
+
+class AdminProductCreateTests(Base):
+    def test_create_product_with_variants_and_initial_stock(self):
+        from apps.inventory.models import Inventory
+        admin = User.objects.create(username="adm", is_staff=True); admin.set_password("x"); admin.save()
+        StaffProfile.objects.create(user=admin, role="super_admin")
+        tok = AuthToken.issue(admin, "staff", 8)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + tok.key)
+        body = {"name": "Yangi", "name_ru": "Новый", "name_en": "New", "slug": "yangi", "sku": "N1", "base_price": "250000",
+                "category": self.p.category_id, "status": "active", "gender_group": "men",
+                "variants": [{"sku": "N1-R-M", "color": "Red", "color_hex": "#f00", "size": "M", "initial_stock": 7}],
+                "images": [{"url": "/media/x.jpg", "alt": "", "sort_order": 0, "is_primary": True}]}
+        r = self.client.post("/api/v1/admin/products/", body, format="json")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertEqual(r.data["name_ru"], "Новый")
+        inv = Inventory.objects.get(variant__sku="N1-R-M")
+        self.assertEqual(inv.quantity, 7)
+        pub = self.client.get("/api/v1/products/?full=1&lang=ru").data["results"]
+        self.assertTrue(any(p["name"] == "Новый" for p in pub))
