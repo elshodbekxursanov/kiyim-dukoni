@@ -15,6 +15,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework import serializers
+from rest_framework.parsers import JSONParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -75,9 +76,11 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
     throttle_scope = "register"
+    parser_classes = [JSONParser]  # plain cross-site HTML forms are rejected
 
     @transaction.atomic
     def post(self, request):
+        _csrf_guard(request)
         s = RegisterSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         d = s.validated_data
@@ -100,8 +103,10 @@ class LoginView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
     throttle_scope = "login"
+    parser_classes = [JSONParser]
 
     def post(self, request):
+        _csrf_guard(request)
         email = str(request.data.get("email", "")).strip().lower()
         password = str(request.data.get("password", ""))[:128]
         bad = ApiError("invalid_credentials", "Email yoki parol noto'g'ri", 401)

@@ -308,7 +308,7 @@ class AccountSecurityTests(Base):
 
     def _register(self, email="vali@example.com", pw=None):
         return self.client.post("/api/v1/auth/register/", {"email": email, "password": pw or self.PW,
-                                "first_name": "Vali"}, format="json")
+                                "first_name": "Vali"}, format="json", **self.H)
 
     def test_register_login_and_use_access_token(self):
         r = self._register()
@@ -319,7 +319,7 @@ class AccountSecurityTests(Base):
         self.assertNotIn("refresh", r.data)  # refresh token never appears in the JSON body
         self.assertNotIn("password", str(r.data["user"]))
         self.client.cookies.clear()
-        r = self.client.post("/api/v1/auth/login/", {"email": "VALI@example.com", "password": self.PW}, format="json")
+        r = self.client.post("/api/v1/auth/login/", {"email": "VALI@example.com", "password": self.PW}, format="json", **self.H)
         self.assertEqual(r.status_code, 200)
         self.client.credentials(HTTP_AUTHORIZATION="Bearer " + r.data["access"])
         self.assertEqual(self.client.get("/api/v1/me/").status_code, 200)
@@ -334,20 +334,28 @@ class AccountSecurityTests(Base):
 
     def test_login_is_generic_and_locks_after_failures(self):
         self._register()
-        unknown = self.client.post("/api/v1/auth/login/", {"email": "no@x.uz", "password": "whatever1"}, format="json")
-        wrong = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json")
+        unknown = self.client.post("/api/v1/auth/login/", {"email": "no@x.uz", "password": "whatever1"}, format="json", **self.H)
+        wrong = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json", **self.H)
         self.assertEqual((unknown.status_code, wrong.status_code), (401, 401))
         self.assertEqual(unknown.data["message"], wrong.data["message"])  # no account enumeration
         for _ in range(4):
-            self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json")
-        ok = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": self.PW}, format="json")
+            self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": "wrong-pass-1"}, format="json", **self.H)
+        ok = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": self.PW}, format="json", **self.H)
         self.assertEqual(ok.status_code, 429)  # locked even with the right password
+
+    def test_login_and_register_require_csrf_header(self):
+        r = self.client.post("/api/v1/auth/register/", {"email": "a@b.uz", "password": self.PW, "first_name": "A"}, format="json")
+        self.assertEqual(r.status_code, 403)
+        self._register()
+        r = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": self.PW}, format="json")
+        self.assertEqual(r.status_code, 403)  # cross-site form/fetch cannot set the header
+        r = self.client.post("/api/v1/auth/login/", {"email": "vali@example.com", "password": self.PW}, data_format="x") if False else None
 
     def test_staff_cannot_use_customer_login(self):
         u = User.objects.create(username="boss", email="boss@x.uz", is_staff=True)
         u.set_password(self.PW); u.save()
         StaffProfile.objects.create(user=u, role="admin")
-        r = self.client.post("/api/v1/auth/login/", {"email": "boss@x.uz", "password": self.PW}, format="json")
+        r = self.client.post("/api/v1/auth/login/", {"email": "boss@x.uz", "password": self.PW}, format="json", **self.H)
         self.assertEqual(r.status_code, 401)
 
     def test_refresh_rotates_and_requires_header(self):
