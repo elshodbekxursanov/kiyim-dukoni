@@ -8,6 +8,7 @@ from . import views_public as P
 router = DefaultRouter()
 router.register("admin/reviews", A.ReviewAdmin, "admin-review")
 router.register("admin/contacts", A.ContactAdmin, "admin-contact")
+router.register("admin/pages", A.InfoPageAdmin, "admin-page")
 router.register("admin/subscribers", A.SubscriberAdmin, "admin-subscriber")
 router.register("admin/categories", A.CategoryAdmin, "admin-category")
 router.register("admin/brands", A.BrandAdmin, "admin-brand")
@@ -22,6 +23,10 @@ router.register("admin/tariffs", A.TariffAdmin, "admin-tariff")
 router.register("admin/staff", A.StaffAdmin, "admin-staff")
 
 urlpatterns = [
+    path("admin/site-settings/", A.SiteSettingsAdmin.as_view()),
+    path("site/settings/", P.PublicSiteSettings.as_view()),
+    path("pages/", P.PublicPageList.as_view()),
+    path("pages/<slug:slug>/", P.PublicPageDetail.as_view()),
     path("auth/telegram/", P.TelegramAuthView.as_view()),
     path("auth/web/", P.WebGuestAuthView.as_view()),
     path("auth/register/", V.RegisterView.as_view()),

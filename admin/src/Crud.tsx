@@ -4,7 +4,7 @@ import { api, can, dt, money, Me, Page } from './api'
 import { Drawer, Field, Modal, Pager, errMsg, useToast, fieldMsg } from './ui'
 
 /** Minimal generic CRUD table + form driven by a field schema. */
-export interface Col { k: string; label: string; type?: 'text' | 'number' | 'bool' | 'select' | 'datetime' | 'password'; options?: string[]; list?: boolean; render?: (r: any) => any; req?: boolean }
+export interface Col { k: string; label: string; type?: 'text' | 'number' | 'bool' | 'select' | 'datetime' | 'password' | 'textarea'; options?: string[]; list?: boolean; render?: (r: any) => any; req?: boolean }
 export function Crud({ title, path, cols, me, module, init = {}, paged = false, canDelete = true, noAdd = false }: { noAdd?: boolean; title: string; path: string; cols: Col[]; me: Me; module: string; init?: any; paged?: boolean; canDelete?: boolean }) {
   const [rows, setRows] = useState<any[]>([]), [count, setCount] = useState(0), [offset, setOffset] = useState(0), [edit, setEdit] = useState<any>(null), [errs, setErrs] = useState<Record<string, any>>({}), toast = useToast(), w = can(me, module, true)
   const load = () => api<any>(`${path}${paged ? `?limit=20&offset=${offset}` : ''}`).then(r => { if (Array.isArray(r)) setRows(r); else { setRows((r as Page<any>).results); setCount(r.count) } }).catch(e => toast(errMsg(e), true))
@@ -25,6 +25,7 @@ export function Crud({ title, path, cols, me, module, init = {}, paged = false, 
       {cols.map(c => <Field key={c.k} label={c.label} error={errs[c.k] ? fieldMsg(errs[c.k]) : undefined}>
         {c.type === 'bool' ? <input type="checkbox" checked={!!edit[c.k]} onChange={e => setEdit({ ...edit, [c.k]: e.target.checked })} />
           : c.type === 'select' ? <select className="input" value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })}><option value="">—</option>{c.options!.map(o => <option key={o} value={o}>{ev(o)}</option>)}</select>
+            : c.type === 'textarea' ? <textarea className="input" rows={6} value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })} />
             : <input className="input" type={c.type === 'datetime' ? 'datetime-local' : c.type === 'password' ? 'password' : c.type === 'number' ? 'number' : 'text'} value={edit[c.k] ?? ''} onChange={e => setEdit({ ...edit, [c.k]: e.target.value })} />}</Field>)}
       {w && <div className="row"><button className="btn" onClick={save}>{t('Saqlash')}</button>{edit.id && canDelete && <button className="btn danger" onClick={async () => { if (confirm(t('O\'chirilsinmi?'))) { try { await api(`${path}${edit.id}/`, { method: 'DELETE' }); setEdit(null); load() } catch (e) { toast(errMsg(e), true) } } }}>{t('O\'chirish')}</button>}</div>}</fieldset></Modal>}</>
 }

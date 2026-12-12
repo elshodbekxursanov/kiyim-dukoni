@@ -3,7 +3,7 @@ from rest_framework import serializers
 
 from apps.accounts.models import Address, StaffProfile, User
 from apps.audit.models import AuditLog
-from apps.feedback.models import ContactMessage, NewsletterSubscriber, Review
+from apps.feedback.models import ContactMessage, InfoPage, NewsletterSubscriber, Review, SiteSettings
 from apps.catalog.models import Brand, Category, Product, ProductImage, ProductVariant
 from apps.delivery.models import Branch, DeliveryTariff
 from apps.inventory.models import Inventory, InventoryMovement, Warehouse
@@ -499,3 +499,16 @@ class SubscriberSerializer(serializers.ModelSerializer):
     class Meta:
         model = NewsletterSubscriber
         fields = ["id", "email", "created_at"]
+
+
+class SiteSettingsSerializer(serializers.ModelSerializer):
+    """Admin: all fields. Public view localizes the address (see PublicSiteSettings)."""
+    class Meta:
+        model = SiteSettings
+        exclude = ["id"]
+
+
+class InfoPageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InfoPage
+        fields = ["id", "slug", "title_uz", "title_ru", "title_en", "body_uz", "body_ru", "body_en", "sort_order", "is_active"]

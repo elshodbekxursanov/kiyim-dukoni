@@ -207,6 +207,22 @@ const D: Record<string, [string, string]> = {
   'Qaytarilgan:': ['Возвращено:', 'Refunded:'],
   'Ota (id)': ['Родитель (id)', 'Parent (id)'],
   'Yuklanmoqda…': ['Загрузка…', 'Loading…'],
+  'Sayt ma\'lumotlari': ['Данные сайта', 'Site info'],
+  'Sahifalar': ['Страницы', 'Pages'],
+  'Havola (slug)': ['Ссылка (slug)', 'Link (slug)'],
+  'Sarlavha (uz)': ['Заголовок (uz)', 'Title (uz)'],
+  'Sarlavha (ru)': ['Заголовок (ru)', 'Title (ru)'],
+  'Sarlavha (en)': ['Заголовок (en)', 'Title (en)'],
+  'Matn (uz)': ['Текст (uz)', 'Text (uz)'],
+  'Matn (ru)': ['Текст (ru)', 'Text (ru)'],
+  'Matn (en)': ['Текст (en)', 'Text (en)'],
+  'Aloqa ma\'lumotlari': ['Контактные данные', 'Contact details'],
+  'Ijtimoiy tarmoqlar': ['Социальные сети', 'Social networks'],
+  'Ish vaqti': ['Часы работы', 'Working hours'],
+  'Xarita havolasi': ['Ссылка на карту', 'Map link'],
+  'Manzil (uz)': ['Адрес (uz)', 'Address (uz)'],
+  'Manzil (ru)': ['Адрес (ru)', 'Address (ru)'],
+  'Manzil (en)': ['Адрес (en)', 'Address (en)'],
 }
 
 const E: Record<string, [string, string, string]> = {

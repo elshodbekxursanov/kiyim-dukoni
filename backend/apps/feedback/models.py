@@ -38,3 +38,42 @@ class NewsletterSubscriber(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class SiteSettings(models.Model):
+    """Single row (pk=1): contact details and social links shown in the storefront footer / contact page."""
+    phone = models.CharField(max_length=40, blank=True)
+    email = models.CharField(max_length=120, blank=True)
+    address_uz = models.CharField(max_length=200, blank=True)
+    address_ru = models.CharField(max_length=200, blank=True)
+    address_en = models.CharField(max_length=200, blank=True)
+    work_hours = models.CharField(max_length=80, blank=True)
+    instagram_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True)
+    telegram_url = models.URLField(blank=True)
+    youtube_url = models.URLField(blank=True)
+    tiktok_url = models.URLField(blank=True)
+    maps_url = models.URLField(blank=True)
+
+    @classmethod
+    def load(cls):
+        return cls.objects.get_or_create(pk=1)[0]
+
+
+class InfoPage(models.Model):
+    """Editable text pages linked from the footer (delivery, returns, size guide, FAQ, privacy, terms, cookies)."""
+    slug = models.SlugField(unique=True)
+    title_uz = models.CharField(max_length=120)
+    title_ru = models.CharField(max_length=120, blank=True)
+    title_en = models.CharField(max_length=120, blank=True)
+    body_uz = models.TextField(blank=True)
+    body_ru = models.TextField(blank=True)
+    body_en = models.TextField(blank=True)
+    sort_order = models.PositiveSmallIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["sort_order", "id"]
+
+    def __str__(self):
+        return self.slug

@@ -15,7 +15,7 @@ from apps.accounts.models import Address, AuthToken, User
 from apps.accounts.permissions import IsCustomer
 from apps.accounts.telegram import TelegramAuthError, verify_init_data
 from apps.cart.models import Cart, CartItem, WishlistItem
-from apps.feedback.models import Review
+from apps.feedback.models import InfoPage, Review, SiteSettings
 from apps.catalog.models import Brand, Category, Product, ProductVariant
 from apps.delivery.models import Branch
 from apps.inventory.service import total_available
@@ -270,6 +270,41 @@ class ContactCreate(APIView):
             raise ApiError("validation_error", "Email or phone is required", 400)
         s.save()
         return Response({"ok": True}, status=201)
+
+
+class PublicSiteSettings(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        o, lang = SiteSettings.load(), S.request_lang(request)
+        d = {f: getattr(o, f) for f in ("phone", "email", "work_hours", "instagram_url", "facebook_url",
+                                        "telegram_url", "youtube_url", "tiktok_url", "maps_url")}
+        d["address"] = getattr(o, "address_" + lang) or o.address_uz
+        return Response(d)
+
+
+class PublicPageList(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        lang = S.request_lang(request)
+        return Response([{"slug": p.slug, "title": getattr(p, "title_" + lang) or p.title_uz}
+                         for p in InfoPage.objects.filter(is_active=True)])
+
+
+class PublicPageDetail(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request, slug):
+        p = InfoPage.objects.filter(slug=slug, is_active=True).first()
+        if not p:
+            raise ApiError("not_found", "Page not found", 404)
+        lang = S.request_lang(request)
+        return Response({"slug": p.slug, "title": getattr(p, "title_" + lang) or p.title_uz,
+                         "body": getattr(p, "body_" + lang) or p.body_uz})
 
 
 class NewsletterSubscribe(APIView):

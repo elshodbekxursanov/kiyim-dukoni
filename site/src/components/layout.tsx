@@ -1,9 +1,10 @@
 import { LANGS, colorLabel, getLang, setLang, t } from '../i18n'
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, Menu, X, Heart, Truck, ShieldCheck, RefreshCw, ArrowRight, Plus, Minus, Clock, MapPin, Phone, Mail, Instagram, Facebook, Twitter, Gift, Sparkles, Moon, Sun, Trash2, User as UserIcon } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X, Heart, Truck, ShieldCheck, RefreshCw, ArrowRight, Plus, Minus, Clock, MapPin, Phone, Mail, Instagram, Facebook, Youtube, Send, Gift, Sparkles, Moon, Sun, Trash2, User as UserIcon } from 'lucide-react';
 import { Button, Marquee } from '../components/ui';
 import { useAuth } from '../context/auth';
+import { useSiteInfo } from '../hooks/siteinfo';
 import { useCart, useTheme, useUI, useWishlist } from '../context/index';
 import { PRODUCTS } from '../data/products';
 import { formatPrice } from '../utils/format';
@@ -146,7 +147,13 @@ export const Navbar: React.FC = () => {
   );
 };
 
-export const Footer: React.FC = () => (
+export const Footer: React.FC = () => {
+  const { info, pages } = useSiteInfo();
+  const social: [string | undefined, React.ElementType, string][] = [[info?.instagram_url, Instagram, 'Instagram'], [info?.facebook_url, Facebook, 'Facebook'], [info?.telegram_url, Send, 'Telegram'], [info?.youtube_url, Youtube, 'YouTube']];
+  const page = (slug: string) => `/p/${slug}`;
+  const help = pages.filter(p => ['delivery', 'returns', 'size-guide', 'faq'].includes(p.slug));
+  const legal = pages.filter(p => ['privacy', 'terms', 'cookies'].includes(p.slug));
+  return (
   <footer className="bg-gray-900 text-gray-300 pt-20 pb-8">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
@@ -159,8 +166,8 @@ export const Footer: React.FC = () => (
           </div>
           <p className="text-sm text-gray-400 mb-6">{t('Sifat va uslub uyg\'unligi. Biz bilan zamonaviy va didli bo\'ling.')}</p>
           <div className="flex gap-3">
-            {[Instagram, Facebook, Twitter].map((Icon, i) => (
-              <a key={i} href="#" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-brand-600 flex items-center justify-center transition-all duration-300 hover:scale-110">
+            {social.filter(([u]) => u).map(([u, Icon, name]) => (
+              <a key={name} href={u} target="_blank" rel="noopener noreferrer" aria-label={name} className="w-10 h-10 rounded-full bg-gray-800 hover:bg-brand-600 flex items-center justify-center transition-all duration-300 hover:scale-110">
                 <Icon className="w-4 h-4" />
               </a>
             ))}
@@ -170,8 +177,8 @@ export const Footer: React.FC = () => (
         <div>
           <h4 className="text-white font-bold mb-6">{t('Menyu')}</h4>
           <ul className="space-y-3 text-sm">
-            {[t('Bosh sahifa'), t('Do\'kon'), t('Erkaklar'), t('Ayollar'), t('Aksessuarlar')].map(item => (
-              <li key={item}><a href="#" className="hover:text-brand-400 transition">{item}</a></li>
+            {([[t('Bosh sahifa'), '/'], [t('Do\'kon'), '/shop'], [t('Erkaklar'), '/shop?category=erkaklar'], [t('Ayollar'), '/shop?category=ayollar'], [t('Biz haqimizda'), '/about']] as [string, string][]).map(([item, to]) => (
+              <li key={item}><Link to={to} className="hover:text-brand-400 transition">{item}</Link></li>
             ))}
           </ul>
         </div>
@@ -179,19 +186,18 @@ export const Footer: React.FC = () => (
         <div>
           <h4 className="text-white font-bold mb-6">{t('Yordam')}</h4>
           <ul className="space-y-3 text-sm">
-            {[t('Yetkazib berish'), t('Qaytarish'), t('O\'lchamlar'), t('FAQ'), t('Aloqa')].map(item => (
-              <li key={item}><a href="#" className="hover:text-brand-400 transition">{item}</a></li>
-            ))}
+            {help.map(p => <li key={p.slug}><Link to={page(p.slug)} className="hover:text-brand-400 transition">{p.title}</Link></li>)}
+            <li><Link to="/contact" className="hover:text-brand-400 transition">{t('Aloqa')}</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-white font-bold mb-6">{t('Aloqa')}</h4>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2"><MapPin className="w-4 h-4" />{t('Toshkent, Chilonzor')}</li>
-            <li className="flex items-center gap-2"><Phone className="w-4 h-4" /> +998 90 123 45 67</li>
-            <li className="flex items-center gap-2"><Mail className="w-4 h-4" /> info@velora.uz</li>
-            <li className="flex items-center gap-2"><Clock className="w-4 h-4" /> 9:00 - 21:00</li>
+            {info?.address && <li className="flex items-center gap-2"><MapPin className="w-4 h-4" />{info.maps_url ? <a href={info.maps_url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-400 transition">{info.address}</a> : info.address}</li>}
+            {info?.phone && <li className="flex items-center gap-2"><Phone className="w-4 h-4" /><a href={'tel:' + info.phone.replace(/[^+\d]/g, '')} className="hover:text-brand-400 transition">{info.phone}</a></li>}
+            {info?.email && <li className="flex items-center gap-2"><Mail className="w-4 h-4" /><a href={'mailto:' + info.email} className="hover:text-brand-400 transition">{info.email}</a></li>}
+            {info?.work_hours && <li className="flex items-center gap-2"><Clock className="w-4 h-4" /> {info.work_hours}</li>}
           </ul>
         </div>
       </div>
@@ -199,14 +205,13 @@ export const Footer: React.FC = () => (
       <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-sm text-gray-500">{t('&copy; 2026 VELORA. Barcha huquqlar himoyalangan.')}</p>
         <div className="flex gap-4 text-sm">
-          <a href="#" className="hover:text-brand-400 transition">{t('Maxfiylik')}</a>
-          <a href="#" className="hover:text-brand-400 transition">{t('Shartlar')}</a>
-          <a href="#" className="hover:text-brand-400 transition">{t('Cookies')}</a>
+          {legal.map(p => <Link key={p.slug} to={page(p.slug)} className="hover:text-brand-400 transition">{p.title}</Link>)}
         </div>
       </div>
     </div>
   </footer>
 );
+};
 
 export const SearchModal: React.FC = () => {
   const { isSearchOpen, setIsSearchOpen } = useUI();

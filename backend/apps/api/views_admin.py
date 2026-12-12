@@ -19,7 +19,7 @@ from apps.accounts.models import AuthToken, User
 from apps.accounts.permissions import ROLE_PERMS, IsStaff
 from apps.audit.models import AuditLog
 from apps.audit.service import log as audit
-from apps.feedback.models import ContactMessage, NewsletterSubscriber, Review
+from apps.feedback.models import ContactMessage, InfoPage, NewsletterSubscriber, Review, SiteSettings
 from apps.catalog.models import Brand, Category, Product
 from apps.delivery.models import Branch, DeliveryTariff
 from apps.inventory import service as inv_service
@@ -403,6 +403,31 @@ class ContactAdmin(AuditedViewSet):
     serializer_class = S.ContactMessageSerializer
     queryset = ContactMessage.objects.all()
     http_method_names = ["get", "patch", "delete", "head", "options"]
+
+
+class SiteSettingsAdmin(APIView):
+    """Singleton: GET / PATCH the storefront contact details and social links."""
+    permission_classes = [IsStaff]
+    perm_module = "marketing"
+
+    def get(self, request):
+        return Response(S.SiteSettingsSerializer(SiteSettings.load()).data)
+
+    def patch(self, request):
+        obj = SiteSettings.load()
+        before = S.SiteSettingsSerializer(obj).data
+        s = S.SiteSettingsSerializer(obj, data=request.data, partial=True)
+        s.is_valid(raise_exception=True)
+        s.save()
+        audit(request.user, "update", "SiteSettings", obj.pk, dict(before), dict(s.data), request)
+        return Response(s.data)
+
+
+class InfoPageAdmin(AuditedViewSet):
+    perm_module = "marketing"
+    serializer_class = S.InfoPageSerializer
+    queryset = InfoPage.objects.all()
+    pagination_class = None
 
 
 class SubscriberAdmin(AuditedViewSet):

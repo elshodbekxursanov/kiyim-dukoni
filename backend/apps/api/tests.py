@@ -455,3 +455,27 @@ class AdminProductCreateTests(Base):
         self.assertEqual(inv.quantity, 7)
         pub = self.client.get("/api/v1/products/?full=1&lang=ru").data["results"]
         self.assertTrue(any(p["name"] == "Новый" for p in pub))
+
+
+class SiteContentTests(Base):
+    staff = AdminTests.staff
+
+    def test_public_settings_and_pages_localized(self):
+        r = self.client.get("/api/v1/site/settings/?lang=ru")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.data["address"], "Ташкент, Чиланзар")
+        pages = self.client.get("/api/v1/pages/?lang=en").data
+        self.assertIn("delivery", [p["slug"] for p in pages])
+        self.assertEqual(self.client.get("/api/v1/pages/returns/?lang=en").data["title"], "Returns")
+        self.assertEqual(self.client.get("/api/v1/pages/nope/").status_code, 404)
+
+    def test_admin_can_edit_settings_and_pages_but_operator_cannot(self):
+        tok = self.staff("admin")
+        h = {"HTTP_AUTHORIZATION": "Bearer " + tok}
+        r = self.client.patch("/api/v1/admin/site-settings/", {"phone": "+998 71 111 22 33", "instagram_url": "https://instagram.com/velora"}, format="json", **h)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/site/settings/").data["phone"], "+998 71 111 22 33")
+        r = self.client.patch("/api/v1/admin/site-settings/", {"instagram_url": "javascript:alert(1)"}, format="json", **h)
+        self.assertEqual(r.status_code, 400)  # only real URLs
+        op = {"HTTP_AUTHORIZATION": "Bearer " + self.staff("operator")}
+        self.assertEqual(self.client.patch("/api/v1/admin/site-settings/", {"phone": "1"}, format="json", **op).status_code, 403)

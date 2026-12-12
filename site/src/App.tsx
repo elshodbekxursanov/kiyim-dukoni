@@ -13,6 +13,7 @@ import { setProducts } from './data/products';
 import { CartProvider, ThemeProvider, UIProvider, WishlistProvider } from './context/index';
 import { AboutPage } from './pages/AboutPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { InfoPage } from './pages/InfoPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -67,6 +68,7 @@ export const App: React.FC = () => {
                     <Route path="/register" element={<AuthPage mode="register" />} />
                     <Route path="/account" element={<AccountPage />} />
                     <Route path="/about" element={<AboutPage />} />
+                    <Route path="/p/:slug" element={<InfoPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
