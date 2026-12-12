@@ -1,0 +1,54 @@
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+
+from . import views_admin as A
+from . import views_public as P
+
+router = DefaultRouter()
+router.register("admin/categories", A.CategoryAdmin, "admin-category")
+router.register("admin/brands", A.BrandAdmin, "admin-brand")
+router.register("admin/products", A.ProductAdmin, "admin-product")
+router.register("admin/warehouses", A.WarehouseAdmin, "admin-warehouse")
+router.register("admin/inventory", A.InventoryAdmin, "admin-inventory")
+router.register("admin/orders", A.OrderAdmin, "admin-order")
+router.register("admin/promos", A.PromoAdmin, "admin-promo")
+router.register("admin/banners", A.BannerAdmin, "admin-banner")
+router.register("admin/branches", A.BranchAdmin, "admin-branch")
+router.register("admin/tariffs", A.TariffAdmin, "admin-tariff")
+router.register("admin/staff", A.StaffAdmin, "admin-staff")
+
+urlpatterns = [
+    path("auth/telegram/", P.TelegramAuthView.as_view()),
+    path("me/", P.MeView.as_view()),
+    path("me/addresses/", P.AddressList.as_view()),
+    path("me/addresses/<int:pk>/", P.AddressDetail.as_view()),
+    path("categories/", P.CategoryList.as_view()),
+    path("brands/", P.BrandList.as_view()),
+    path("banners/", P.BannerList.as_view()),
+    path("products/", P.ProductList.as_view()),
+    path("products/<int:pk>/", P.ProductDetail.as_view()),
+    path("products/<int:pk>/related/", P.RelatedProducts.as_view()),
+    path("search/", P.ProductList.as_view()),
+    path("cart/", P.CartView.as_view()),
+    path("cart/items/", P.CartItems.as_view()),
+    path("cart/items/<int:pk>/", P.CartItemDetail.as_view()),
+    path("cart/promo/", P.CartPromo.as_view()),
+    path("wishlist/", P.WishlistView.as_view()),
+    path("wishlist/<int:product_id>/", P.WishlistDelete.as_view()),
+    path("orders/", P.OrderCreate.as_view()),
+    path("orders/my/", P.MyOrders.as_view()),
+    path("orders/<int:pk>/", P.OrderDetail.as_view()),
+    path("orders/<int:pk>/cancel/", P.OrderCancel.as_view()),
+    path("payments/initiate/", P.PaymentInitiate.as_view()),
+    path("payments/mock-confirm/", P.PaymentMockConfirm.as_view()),
+    path("payments/callback/<str:provider>/", P.PaymentCallback.as_view()),
+    path("delivery/options/", P.DeliveryOptions.as_view()),
+    path("promotions/validate/", P.PromoValidate.as_view()),
+    path("admin/auth/login/", A.StaffLogin.as_view()),
+    path("admin/me/", A.StaffMe.as_view()),
+    path("admin/upload/", A.UploadView.as_view()),
+    path("admin/customers/", A.CustomerAdmin.as_view()),
+    path("admin/analytics/", A.AnalyticsView.as_view()),
+    path("admin/audit/", A.AuditAdmin.as_view()),
+    path("", include(router.urls)),
+]
