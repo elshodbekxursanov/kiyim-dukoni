@@ -175,6 +175,15 @@ class AdminTests(Base):
         StaffProfile.objects.create(user=u, role=role)
         return self.client.post("/api/v1/admin/auth/login/", {"username": role, "password": "Passw0rd!x"}, format="json").data["token"]
 
+    def test_staff_login_locks_account_after_failures(self):
+        self.staff("admin")
+        for _ in range(5):
+            r = self.client.post("/api/v1/admin/auth/login/", {"username": "admin", "password": "wrong"}, format="json")
+            self.assertEqual(r.status_code, 401)
+        # even the right password is refused while locked, with the same generic answer
+        r = self.client.post("/api/v1/admin/auth/login/", {"username": "admin", "password": "Passw0rd!x"}, format="json")
+        self.assertEqual(r.status_code, 401)
+
     def test_customer_token_cannot_access_admin(self):
         self.auth()
         self.assertEqual(self.client.get("/api/v1/admin/orders/").status_code, 403)

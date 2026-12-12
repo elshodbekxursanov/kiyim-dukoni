@@ -38,9 +38,23 @@ class StaffLogin(APIView):
     throttle_scope = "admin_login"
 
     def post(self, request):
-        user = authenticate(username=request.data.get("username", ""), password=request.data.get("password", ""))
+        username = str(request.data.get("username", ""))[:150]
+        target = User.objects.filter(username=username).first()
+        now = timezone.now()
+        if target and target.locked_until and target.locked_until > now:
+            raise ApiError("auth_failed", "Invalid credentials", 401)  # locked: same answer, no oracle
+        user = authenticate(username=username, password=str(request.data.get("password", "")))
         if not user or not user.is_active or not user.staff_role:
+            if target:  # per-account lockout, independent of client IP / proxy headers
+                target.failed_logins += 1
+                if target.failed_logins >= settings.LOGIN_MAX_FAILURES:
+                    target.locked_until = now + timedelta(minutes=settings.LOGIN_LOCK_MINUTES)
+                    target.failed_logins = 0
+                target.save(update_fields=["failed_logins", "locked_until"])
             raise ApiError("auth_failed", "Invalid credentials", 401)
+        if user.failed_logins or user.locked_until:
+            user.failed_logins, user.locked_until = 0, None
+            user.save(update_fields=["failed_logins", "locked_until"])
         t = AuthToken.issue(user, "staff", settings.STAFF_TOKEN_TTL_HOURS)
         audit(user, "staff.login", "User", user.pk, request=request)
         return Response({"token": t.key, "user": StaffMe.payload(user)})

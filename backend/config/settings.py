@@ -102,6 +102,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "apps.api.errors.exception_handler",
+    "NUM_PROXIES": int(os.environ["NUM_PROXIES"]) if os.environ.get("NUM_PROXIES") else None,  # trusted proxy hops in front of the app
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"auth": "30/min", "orders": "30/min", "promo": "30/min", "admin_login": "10/min",
                                "login": "10/min", "register": "10/min", "refresh": "60/min", "reviews": "10/min", "contact": "10/min", "newsletter": "10/min"},
