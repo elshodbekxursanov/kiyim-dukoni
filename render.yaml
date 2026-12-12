@@ -23,8 +23,8 @@ services:
       - { key: PAYMENTS_MOCK, value: "false" }
       - { key: SECRET_KEY, generateValue: true }
       - { key: JWT_SIGNING_KEY, generateValue: true }
-      - { key: CORS_ORIGINS, value: "https://velora-admin.onrender.com" }
-      - { key: ADMIN_PANEL_URL, value: "https://velora-admin.onrender.com/" }
+      - { key: CORS_ORIGINS, value: "https://velora-admin-prx8.onrender.com" }
+      - { key: ADMIN_PANEL_URL, value: "https://velora-admin-prx8.onrender.com/" }
       - { key: ADMIN_USERNAME, sync: false }
       - { key: ADMIN_PASSWORD, sync: false }
 
@@ -35,8 +35,8 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     routes:
-      - { type: rewrite, source: /api/*, destination: https://velora-api.onrender.com/api/* }
-      - { type: rewrite, source: /media/*, destination: https://velora-api.onrender.com/media/* }
+      - { type: rewrite, source: /api/*, destination: https://velora-api-91v7.onrender.com/api/* }
+      - { type: rewrite, source: /media/*, destination: https://velora-api-91v7.onrender.com/media/* }
       - { type: rewrite, source: /*, destination: /index.html }
 
   - type: web
@@ -46,6 +46,6 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
-      - { key: VITE_API_URL, value: "https://velora-api.onrender.com" }
+      - { key: VITE_API_URL, value: "https://velora-api-91v7.onrender.com" }
     routes:
       - { type: rewrite, source: /*, destination: /index.html }
