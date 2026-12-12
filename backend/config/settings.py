@@ -4,16 +4,24 @@ from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Local development convenience: read ../.env (never overrides real environment variables).
+_envfile = BASE_DIR.parent / ".env"
+if _envfile.exists():
+    for _line in _envfile.read_text(encoding="utf-8").splitlines():
+        if "=" in _line and not _line.lstrip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip())
+
 
 def env_bool(name, default=False):
     return os.environ.get(name, str(default)).lower() in ("1", "true", "yes", "on")
 
 
-DEBUG = env_bool("DEBUG", True)
+DEBUG = env_bool("DEBUG", False)
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-insecure-change-me")
 if not DEBUG and SECRET_KEY == "dev-insecure-change-me":
     raise RuntimeError("SECRET_KEY must be set in production")
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1" if DEBUG else "").split(",")
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -101,14 +109,17 @@ CORS_ALLOW_HEADERS = ["authorization", "content-type", "idempotency-key", "accep
 # --- Telegram / payments / business rules ---
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_AUTH_MAX_AGE = int(os.environ.get("TELEGRAM_AUTH_MAX_AGE", 86400))
-ALLOW_DEV_AUTH = env_bool("ALLOW_DEV_AUTH", DEBUG)   # "dev:<id>" initData, never in production
+ALLOW_DEV_AUTH = env_bool("ALLOW_DEV_AUTH", False)   # "dev:<id>" initData, never in production
 CUSTOMER_TOKEN_TTL_HOURS = 24 * 7
 STAFF_TOKEN_TTL_HOURS = 12
 PAYMENT_SECRETS = {
     "click": os.environ.get("CLICK_SECRET", ""),
     "payme": os.environ.get("PAYME_SECRET", ""),
 }
-PAYMENTS_MOCK = env_bool("PAYMENTS_MOCK", DEBUG)
+PAYMENTS_MOCK = env_bool("PAYMENTS_MOCK", False)
 UNPAID_ONLINE_ORDER_TTL_MIN = int(os.environ.get("UNPAID_ONLINE_ORDER_TTL_MIN", 30))
 LOW_STOCK_THRESHOLD = int(os.environ.get("LOW_STOCK_THRESHOLD", 3))
 MAX_UPLOAD_MB = 8
+
+if not DEBUG and (ALLOW_DEV_AUTH or PAYMENTS_MOCK):
+    raise RuntimeError("ALLOW_DEV_AUTH / PAYMENTS_MOCK must be off when DEBUG is off")
