@@ -1,0 +1,49 @@
+# Render Blueprint: API (Docker) + Postgres + site + admin panel. All on free plans.
+databases:
+  - name: velora-db
+    plan: free
+    databaseName: velora
+    user: velora
+
+services:
+  - type: web
+    name: velora-api
+    runtime: docker
+    plan: free
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    healthCheckPath: /api/schema/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: velora-db, property: connectionString }
+      - { key: DEBUG, value: "false" }
+      - { key: ALLOW_DEV_AUTH, value: "false" }
+      - { key: PAYMENTS_MOCK, value: "false" }
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: JWT_SIGNING_KEY, generateValue: true }
+      - { key: CORS_ORIGINS, value: "https://velora-admin.onrender.com" }
+      - { key: ADMIN_PANEL_URL, value: "https://velora-admin.onrender.com/" }
+      - { key: ADMIN_USERNAME, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+
+  - type: web
+    name: velora-site
+    runtime: static
+    rootDir: site
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - { type: rewrite, source: /api/*, destination: https://velora-api.onrender.com/api/* }
+      - { type: rewrite, source: /media/*, destination: https://velora-api.onrender.com/media/* }
+      - { type: rewrite, source: /*, destination: /index.html }
+
+  - type: web
+    name: velora-admin
+    runtime: static
+    rootDir: admin
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - { key: VITE_API_URL, value: "https://velora-api.onrender.com" }
+    routes:
+      - { type: rewrite, source: /*, destination: /index.html }

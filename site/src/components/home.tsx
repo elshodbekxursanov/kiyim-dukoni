@@ -49,7 +49,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative h-[90vh] overflow-hidden">
+    <section className="relative h-[90vh] overflow-hidden bg-[#161513]">
       <AnimatePresence>
         <motion.div
           key={currentSlide}
@@ -59,14 +59,15 @@ export const Hero: React.FC = () => {
           transition={{ duration: 1 }}
           className="absolute inset-0"
         >
-          <img src={slides[currentSlide].image} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10"></div>
+          <img src={slides[currentSlide].image} alt="" className={slides[currentSlide].image.startsWith('/media') ? 'absolute right-0 top-0 h-full w-full object-cover object-top lg:w-auto lg:max-w-[72%]' : 'w-full h-full object-cover object-top'} />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/72 via-black/38 to-black/0"></div>
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent"></div>
         </motion.div>
       </AnimatePresence>
 
       <div className="relative z-10 h-full flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="max-w-2xl text-white">
+          <div className="max-w-2xl text-white [text-shadow:0_2px_14px_rgba(0,0,0,.55)]">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

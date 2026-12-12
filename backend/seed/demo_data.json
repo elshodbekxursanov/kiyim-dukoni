@@ -1,0 +1,4766 @@
+[
+{
+ "model": "catalog.category",
+ "pk": 1,
+ "fields": {
+  "parent": null,
+  "name_uz": "Erkaklar",
+  "name_ru": "Мужчины",
+  "name_en": "Men",
+  "slug": "erkaklar",
+  "sort_order": 0,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 2,
+ "fields": {
+  "parent": null,
+  "name_uz": "Ayollar",
+  "name_ru": "Женщины",
+  "name_en": "Women",
+  "slug": "ayollar",
+  "sort_order": 1,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 3,
+ "fields": {
+  "parent": 1,
+  "name_uz": "Futbolkalar",
+  "name_ru": "Футболки",
+  "name_en": "T-shirts",
+  "slug": "futbolkalar",
+  "sort_order": 2,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 4,
+ "fields": {
+  "parent": 1,
+  "name_uz": "Ko'ylaklar",
+  "name_ru": "Рубашки",
+  "name_en": "Shirts",
+  "slug": "koylaklar",
+  "sort_order": 3,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 5,
+ "fields": {
+  "parent": 1,
+  "name_uz": "Shimlar",
+  "name_ru": "Брюки",
+  "name_en": "Trousers",
+  "slug": "shimlar",
+  "sort_order": 4,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 6,
+ "fields": {
+  "parent": 1,
+  "name_uz": "Hudilar",
+  "name_ru": "Худи",
+  "name_en": "Hoodies",
+  "slug": "hudilar",
+  "sort_order": 5,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 7,
+ "fields": {
+  "parent": 1,
+  "name_uz": "Paltolar",
+  "name_ru": "Пальто",
+  "name_en": "Coats",
+  "slug": "paltolar",
+  "sort_order": 6,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 8,
+ "fields": {
+  "parent": 2,
+  "name_uz": "Ko'ylaklar",
+  "name_ru": "Платья",
+  "name_en": "Dresses and shirts",
+  "slug": "ko-ylaklar-ayol",
+  "sort_order": 7,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 9,
+ "fields": {
+  "parent": 2,
+  "name_uz": "Shimlar",
+  "name_ru": "Брюки",
+  "name_en": "Trousers",
+  "slug": "shimlar-ayol",
+  "sort_order": 8,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 10,
+ "fields": {
+  "parent": 2,
+  "name_uz": "Futbolkalar",
+  "name_ru": "Футболки",
+  "name_en": "T-shirts",
+  "slug": "futbolkalar-ayol",
+  "sort_order": 9,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 11,
+ "fields": {
+  "parent": 2,
+  "name_uz": "Hudilar",
+  "name_ru": "Худи",
+  "name_en": "Hoodies",
+  "slug": "hudilar-ayol",
+  "sort_order": 10,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.category",
+ "pk": 12,
+ "fields": {
+  "parent": 2,
+  "name_uz": "Paltolar",
+  "name_ru": "Пальто",
+  "name_en": "Coats",
+  "slug": "paltolar-ayol",
+  "sort_order": 11,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.brand",
+ "pk": 1,
+ "fields": {
+  "name": "Maison Nord",
+  "slug": "maison-nord",
+  "logo": "",
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.brand",
+ "pk": 2,
+ "fields": {
+  "name": "Atelier 9",
+  "slug": "atelier-9",
+  "logo": "",
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.brand",
+ "pk": 3,
+ "fields": {
+  "name": "Velora Essentials",
+  "slug": "velora-essentials",
+  "logo": "",
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 1,
+ "fields": {
+  "category": 3,
+  "brand": 3,
+  "name": "Classic Cotton T-shirt",
+  "slug": "vl-m-tee1",
+  "sku": "VL-M-TEE1",
+  "description": "Classic Cotton T-shirt — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Классическая хлопковая футболка",
+  "name_en": "",
+  "description_ru": "Классическая хлопковая футболка — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Classic Cotton T-shirt — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "189000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "men",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,tee",
+  "is_new": true,
+  "is_bestseller": false,
+  "is_featured": false,
+  "sold_count": 39,
+  "created_at": "2026-12-09T13:41:12.553Z",
+  "updated_at": "2026-12-12T15:52:44.657Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 2,
+ "fields": {
+  "category": 4,
+  "brand": 3,
+  "name": "Oxford Linen Shirt",
+  "slug": "vl-m-sht1",
+  "sku": "VL-M-SHT1",
+  "description": "Oxford Linen Shirt — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Льняная рубашка Oxford",
+  "name_en": "",
+  "description_ru": "Льняная рубашка Oxford — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Oxford Linen Shirt — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "349000",
+  "old_price": "429000",
+  "status": "active",
+  "gender_group": "men",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,shirt",
+  "is_new": false,
+  "is_bestseller": true,
+  "is_featured": false,
+  "sold_count": 34,
+  "created_at": "2026-12-09T13:41:12.688Z",
+  "updated_at": "2026-12-12T15:52:44.653Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 3,
+ "fields": {
+  "category": 5,
+  "brand": 1,
+  "name": "Tailored Wool Trousers",
+  "slug": "vl-m-pnt1",
+  "sku": "VL-M-PNT1",
+  "description": "Tailored Wool Trousers — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Классические шерстяные брюки",
+  "name_en": "",
+  "description_ru": "Классические шерстяные брюки — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Tailored Wool Trousers — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "459000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "men",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,pants",
+  "is_new": false,
+  "is_bestseller": false,
+  "is_featured": true,
+  "sold_count": 33,
+  "created_at": "2026-12-09T13:41:12.836Z",
+  "updated_at": "2026-12-12T15:52:44.648Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 4,
+ "fields": {
+  "category": 6,
+  "brand": 3,
+  "name": "Heavyweight Hoodie",
+  "slug": "vl-m-hod1",
+  "sku": "VL-M-HOD1",
+  "description": "Heavyweight Hoodie — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Плотное худи",
+  "name_en": "",
+  "description_ru": "Плотное худи — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Heavyweight Hoodie — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "389000",
+  "old_price": "459000",
+  "status": "active",
+  "gender_group": "men",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,hoodie",
+  "is_new": false,
+  "is_bestseller": true,
+  "is_featured": false,
+  "sold_count": 34,
+  "created_at": "2026-12-09T13:41:12.942Z",
+  "updated_at": "2026-12-12T15:52:44.644Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 5,
+ "fields": {
+  "category": 7,
+  "brand": 1,
+  "name": "Camel Overcoat",
+  "slug": "vl-m-cot1",
+  "sku": "VL-M-COT1",
+  "description": "Camel Overcoat — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Пальто-оверкот цвета camel",
+  "name_en": "",
+  "description_ru": "Пальто-оверкот цвета camel — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Camel Overcoat — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "80% шерсть, 20% кашемир",
+  "material_en": "80% wool, 20% cashmere",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "1290000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "men",
+  "season": "Qish",
+  "material": "80% jun, 20% kashmir",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,coat",
+  "is_new": true,
+  "is_bestseller": false,
+  "is_featured": true,
+  "sold_count": 25,
+  "created_at": "2026-12-09T13:41:13.083Z",
+  "updated_at": "2026-12-12T15:52:44.639Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 6,
+ "fields": {
+  "category": 4,
+  "brand": 2,
+  "name": "Slim Denim Shirt",
+  "slug": "vl-m-sht2",
+  "sku": "VL-M-SHT2",
+  "description": "Slim Denim Shirt — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Приталенная джинсовая рубашка",
+  "name_en": "",
+  "description_ru": "Приталенная джинсовая рубашка — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Slim Denim Shirt — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "319000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "men",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "men,shirt",
+  "is_new": false,
+  "is_bestseller": false,
+  "is_featured": false,
+  "sold_count": 26,
+  "created_at": "2026-12-09T13:41:13.183Z",
+  "updated_at": "2026-12-12T15:52:44.634Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 7,
+ "fields": {
+  "category": 8,
+  "brand": 2,
+  "name": "Silk Slip Dress",
+  "slug": "vl-w-drs1",
+  "sku": "VL-W-DRS1",
+  "description": "Silk Slip Dress — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Шёлковое платье-комбинация",
+  "name_en": "",
+  "description_ru": "Шёлковое платье-комбинация — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Silk Slip Dress — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "649000",
+  "old_price": "799000",
+  "status": "active",
+  "gender_group": "women",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,dress",
+  "is_new": false,
+  "is_bestseller": true,
+  "is_featured": true,
+  "sold_count": 29,
+  "created_at": "2026-12-09T13:41:13.237Z",
+  "updated_at": "2026-12-12T15:52:44.630Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 8,
+ "fields": {
+  "category": 9,
+  "brand": 1,
+  "name": "Linen Wide Trousers",
+  "slug": "vl-w-pnt1",
+  "sku": "VL-W-PNT1",
+  "description": "Linen Wide Trousers — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Широкие льняные брюки",
+  "name_en": "",
+  "description_ru": "Широкие льняные брюки — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Linen Wide Trousers — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "429000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "women",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,pants",
+  "is_new": true,
+  "is_bestseller": false,
+  "is_featured": false,
+  "sold_count": 33,
+  "created_at": "2026-12-09T13:41:13.408Z",
+  "updated_at": "2026-12-12T15:52:44.626Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 9,
+ "fields": {
+  "category": 10,
+  "brand": 3,
+  "name": "Everyday Rib Tee",
+  "slug": "vl-w-tee1",
+  "sku": "VL-W-TEE1",
+  "description": "Everyday Rib Tee — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Футболка в рубчик на каждый день",
+  "name_en": "",
+  "description_ru": "Футболка в рубчик на каждый день — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Everyday Rib Tee — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "159000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "women",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,tee",
+  "is_new": false,
+  "is_bestseller": true,
+  "is_featured": false,
+  "sold_count": 32,
+  "created_at": "2026-12-09T13:41:13.610Z",
+  "updated_at": "2026-12-12T15:52:44.621Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 10,
+ "fields": {
+  "category": 12,
+  "brand": 1,
+  "name": "Cashmere Blend Coat",
+  "slug": "vl-w-cot1",
+  "sku": "VL-W-COT1",
+  "description": "Cashmere Blend Coat — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Пальто из кашемирового микса",
+  "name_en": "",
+  "description_ru": "Пальто из кашемирового микса — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Cashmere Blend Coat — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "80% шерсть, 20% кашемир",
+  "material_en": "80% wool, 20% cashmere",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "1590000",
+  "old_price": "1890000",
+  "status": "active",
+  "gender_group": "women",
+  "season": "Qish",
+  "material": "80% jun, 20% kashmir",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,coat",
+  "is_new": false,
+  "is_bestseller": false,
+  "is_featured": true,
+  "sold_count": 33,
+  "created_at": "2026-12-09T13:41:13.838Z",
+  "updated_at": "2026-12-12T15:52:44.615Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 11,
+ "fields": {
+  "category": 11,
+  "brand": 3,
+  "name": "Oversized Hoodie",
+  "slug": "vl-w-hod1",
+  "sku": "VL-W-HOD1",
+  "description": "Oversized Hoodie — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Худи оверсайз",
+  "name_en": "",
+  "description_ru": "Худи оверсайз — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Oversized Hoodie — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "369000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "women",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,hoodie",
+  "is_new": true,
+  "is_bestseller": false,
+  "is_featured": false,
+  "sold_count": 28,
+  "created_at": "2026-12-09T13:41:13.986Z",
+  "updated_at": "2026-12-12T15:52:44.610Z"
+ }
+},
+{
+ "model": "catalog.product",
+ "pk": 12,
+ "fields": {
+  "category": 8,
+  "brand": 2,
+  "name": "Pleated Midi Dress",
+  "slug": "vl-w-drs2",
+  "sku": "VL-W-DRS2",
+  "description": "Pleated Midi Dress — premium sifatli material, zamonaviy minimalist kesim. Kundalik va tantanali kiyimlar uchun.",
+  "name_ru": "Плиссированное платье миди",
+  "name_en": "",
+  "description_ru": "Плиссированное платье миди — материал премиального качества, современный минималистичный крой. Для повседневных и торжественных образов.",
+  "description_en": "Pleated Midi Dress — premium quality fabric, modern minimalist cut. For everyday and special occasions.",
+  "material_ru": "70% хлопок, 30% вискоза",
+  "material_en": "70% cotton, 30% viscose",
+  "care_ru": "Стирка при 30°C, можно гладить",
+  "care_en": "Wash at 30°C, may be ironed",
+  "base_price": "579000",
+  "old_price": null,
+  "status": "active",
+  "gender_group": "women",
+  "season": "Hamma fasl",
+  "material": "70% paxta, 30% viskoza",
+  "care": "30°C da yuving, dazmollash mumkin",
+  "size_chart": "S: 46-48 | M: 48-50 | L: 50-52 | XL: 52-54",
+  "tags": "women,dress",
+  "is_new": false,
+  "is_bestseller": false,
+  "is_featured": false,
+  "sold_count": 30,
+  "created_at": "2026-12-09T13:41:14.159Z",
+  "updated_at": "2026-12-12T15:52:44.602Z"
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 43,
+ "fields": {
+  "product": 12,
+  "url": "/media/photos/vl-w-drs2.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 44,
+ "fields": {
+  "product": 11,
+  "url": "/media/photos/vl-w-hod1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 45,
+ "fields": {
+  "product": 10,
+  "url": "/media/photos/vl-w-cot1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 46,
+ "fields": {
+  "product": 9,
+  "url": "/media/photos/vl-w-tee1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 47,
+ "fields": {
+  "product": 8,
+  "url": "/media/photos/vl-w-pnt1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 48,
+ "fields": {
+  "product": 7,
+  "url": "/media/photos/vl-w-drs1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 49,
+ "fields": {
+  "product": 6,
+  "url": "/media/photos/vl-m-sht2.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 50,
+ "fields": {
+  "product": 5,
+  "url": "/media/photos/vl-m-cot1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 51,
+ "fields": {
+  "product": 4,
+  "url": "/media/photos/vl-m-hod1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 52,
+ "fields": {
+  "product": 3,
+  "url": "/media/photos/vl-m-pnt1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 53,
+ "fields": {
+  "product": 2,
+  "url": "/media/photos/vl-m-sht1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productimage",
+ "pk": 54,
+ "fields": {
+  "product": 1,
+  "url": "/media/photos/vl-m-tee1.jpg",
+  "alt": "",
+  "sort_order": 0,
+  "is_primary": false
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 1,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 2,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 3,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 4,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-QOR-XL",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 5,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-OQ-S",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 6,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-OQ-M",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 7,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-OQ-L",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 8,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-OQ-XL",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 9,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-KUL-S",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 10,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-KUL-M",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 11,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-KUL-L",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 12,
+ "fields": {
+  "product": 1,
+  "sku": "VL-M-TEE1-KUL-XL",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 13,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-OQ-S",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 14,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-OQ-M",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 15,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-OQ-L",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 16,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-OQ-XL",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 17,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-KO'-S",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 18,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-KO'-M",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 19,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-KO'-L",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 20,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-KO'-XL",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 21,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-BEJ-S",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 22,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-BEJ-M",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 23,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-BEJ-L",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 24,
+ "fields": {
+  "product": 2,
+  "sku": "VL-M-SHT1-BEJ-XL",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 25,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-QOR-46",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "46",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 26,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-QOR-48",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "48",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 27,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-QOR-50",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "50",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 28,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-QOR-52",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "52",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 29,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-KUL-46",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "46",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 30,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-KUL-48",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "48",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 31,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-KUL-50",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "50",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 32,
+ "fields": {
+  "product": 3,
+  "sku": "VL-M-PNT1-KUL-52",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "52",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 33,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 34,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 35,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-QOR-XL",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 36,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-KUL-M",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 37,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-KUL-L",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 38,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-KUL-XL",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 39,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-YAS-M",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 40,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-YAS-L",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 41,
+ "fields": {
+  "product": 4,
+  "sku": "VL-M-HOD1-YAS-XL",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "XL",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 42,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QUM-48",
+  "color": "Qum",
+  "color_hex": "#cdb89a",
+  "size": "48",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 43,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QUM-50",
+  "color": "Qum",
+  "color_hex": "#cdb89a",
+  "size": "50",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 44,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QUM-52",
+  "color": "Qum",
+  "color_hex": "#cdb89a",
+  "size": "52",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 45,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QOR-48",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "48",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 46,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QOR-50",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "50",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 47,
+ "fields": {
+  "product": 5,
+  "sku": "VL-M-COT1-QOR-52",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "52",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 48,
+ "fields": {
+  "product": 6,
+  "sku": "VL-M-SHT2-KO'-S",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 49,
+ "fields": {
+  "product": 6,
+  "sku": "VL-M-SHT2-KO'-M",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 50,
+ "fields": {
+  "product": 6,
+  "sku": "VL-M-SHT2-KO'-L",
+  "color": "Ko'k",
+  "color_hex": "#2f4468",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 51,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BUR-XS",
+  "color": "Burgundy",
+  "color_hex": "#6b2a35",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 52,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BUR-S",
+  "color": "Burgundy",
+  "color_hex": "#6b2a35",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 53,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BUR-M",
+  "color": "Burgundy",
+  "color_hex": "#6b2a35",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 54,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BUR-L",
+  "color": "Burgundy",
+  "color_hex": "#6b2a35",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 55,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-QOR-XS",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 56,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 57,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 58,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 59,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BEJ-XS",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 60,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BEJ-S",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 61,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BEJ-M",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 62,
+ "fields": {
+  "product": 7,
+  "sku": "VL-W-DRS1-BEJ-L",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 63,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-BEJ-XS",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 64,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-BEJ-S",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 65,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-BEJ-M",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 66,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-BEJ-L",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 67,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-OQ-XS",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 68,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-OQ-S",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 69,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-OQ-M",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 70,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-OQ-L",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 71,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-QOR-XS",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 72,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 73,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 74,
+ "fields": {
+  "product": 8,
+  "sku": "VL-W-PNT1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 75,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-OQ-XS",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 76,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-OQ-S",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 77,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-OQ-M",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 78,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-OQ-L",
+  "color": "Oq",
+  "color_hex": "#f3efe6",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 79,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-PUS-XS",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 80,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-PUS-S",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 81,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-PUS-M",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 82,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-PUS-L",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 83,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-QOR-XS",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 84,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 85,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 86,
+ "fields": {
+  "product": 9,
+  "sku": "VL-W-TEE1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 87,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-BEJ-XS",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 88,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-BEJ-S",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 89,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-BEJ-M",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 90,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-BEJ-L",
+  "color": "Bej",
+  "color_hex": "#d8c7a8",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 91,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-KUL-XS",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 92,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-KUL-S",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 93,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-KUL-M",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 94,
+ "fields": {
+  "product": 10,
+  "sku": "VL-W-COT1-KUL-L",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 95,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-PUS-S",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 96,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-PUS-M",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 97,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-PUS-L",
+  "color": "Pushti",
+  "color_hex": "#d9aeb0",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 98,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-KUL-S",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 99,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-KUL-M",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 100,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-KUL-L",
+  "color": "Kulrang",
+  "color_hex": "#8d8a85",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 101,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 102,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 103,
+ "fields": {
+  "product": 11,
+  "sku": "VL-W-HOD1-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 104,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-YAS-XS",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 105,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-YAS-S",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 106,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-YAS-M",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 107,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-YAS-L",
+  "color": "Yashil",
+  "color_hex": "#46594a",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 108,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-QOR-XS",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "XS",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 109,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-QOR-S",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "S",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 110,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-QOR-M",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "M",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "catalog.productvariant",
+ "pk": 111,
+ "fields": {
+  "product": 12,
+  "sku": "VL-W-DRS2-QOR-L",
+  "color": "Qora",
+  "color_hex": "#1c1c1c",
+  "size": "L",
+  "barcode": "",
+  "weight_g": null,
+  "price_override": null,
+  "is_active": true
+ }
+},
+{
+ "model": "inventory.warehouse",
+ "pk": 1,
+ "fields": {
+  "branch": 1,
+  "name": "Chilonzor ombori",
+  "code": "CHL",
+  "is_active": true
+ }
+},
+{
+ "model": "inventory.warehouse",
+ "pk": 2,
+ "fields": {
+  "branch": 2,
+  "name": "Mega Planet ombori",
+  "code": "MGP",
+  "is_active": true
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 1,
+ "fields": {
+  "variant": 1,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 2,
+ "fields": {
+  "variant": 1,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 3,
+ "fields": {
+  "variant": 2,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 4,
+ "fields": {
+  "variant": 2,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 5,
+ "fields": {
+  "variant": 3,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 6,
+ "fields": {
+  "variant": 3,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 7,
+ "fields": {
+  "variant": 4,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 8,
+ "fields": {
+  "variant": 4,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 9,
+ "fields": {
+  "variant": 5,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 10,
+ "fields": {
+  "variant": 5,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 11,
+ "fields": {
+  "variant": 6,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 12,
+ "fields": {
+  "variant": 6,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 13,
+ "fields": {
+  "variant": 7,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 14,
+ "fields": {
+  "variant": 7,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 15,
+ "fields": {
+  "variant": 8,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 16,
+ "fields": {
+  "variant": 8,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 17,
+ "fields": {
+  "variant": 9,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 18,
+ "fields": {
+  "variant": 9,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 19,
+ "fields": {
+  "variant": 10,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 20,
+ "fields": {
+  "variant": 10,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 21,
+ "fields": {
+  "variant": 11,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 22,
+ "fields": {
+  "variant": 11,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 23,
+ "fields": {
+  "variant": 12,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 24,
+ "fields": {
+  "variant": 12,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 25,
+ "fields": {
+  "variant": 13,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 26,
+ "fields": {
+  "variant": 13,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 27,
+ "fields": {
+  "variant": 14,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 28,
+ "fields": {
+  "variant": 14,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 29,
+ "fields": {
+  "variant": 15,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 30,
+ "fields": {
+  "variant": 15,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 31,
+ "fields": {
+  "variant": 16,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 32,
+ "fields": {
+  "variant": 16,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 33,
+ "fields": {
+  "variant": 17,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 34,
+ "fields": {
+  "variant": 17,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 35,
+ "fields": {
+  "variant": 18,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 36,
+ "fields": {
+  "variant": 18,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 37,
+ "fields": {
+  "variant": 19,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 38,
+ "fields": {
+  "variant": 19,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 39,
+ "fields": {
+  "variant": 20,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 40,
+ "fields": {
+  "variant": 20,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 41,
+ "fields": {
+  "variant": 21,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 42,
+ "fields": {
+  "variant": 21,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 43,
+ "fields": {
+  "variant": 22,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 44,
+ "fields": {
+  "variant": 22,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 45,
+ "fields": {
+  "variant": 23,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 46,
+ "fields": {
+  "variant": 23,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 47,
+ "fields": {
+  "variant": 24,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 48,
+ "fields": {
+  "variant": 24,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 49,
+ "fields": {
+  "variant": 25,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 50,
+ "fields": {
+  "variant": 25,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 51,
+ "fields": {
+  "variant": 26,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 52,
+ "fields": {
+  "variant": 26,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 53,
+ "fields": {
+  "variant": 27,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 54,
+ "fields": {
+  "variant": 27,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 55,
+ "fields": {
+  "variant": 28,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 56,
+ "fields": {
+  "variant": 28,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 57,
+ "fields": {
+  "variant": 29,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 58,
+ "fields": {
+  "variant": 29,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 59,
+ "fields": {
+  "variant": 30,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 60,
+ "fields": {
+  "variant": 30,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 61,
+ "fields": {
+  "variant": 31,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 62,
+ "fields": {
+  "variant": 31,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 63,
+ "fields": {
+  "variant": 32,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 64,
+ "fields": {
+  "variant": 32,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 65,
+ "fields": {
+  "variant": 33,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 66,
+ "fields": {
+  "variant": 33,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 67,
+ "fields": {
+  "variant": 34,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 68,
+ "fields": {
+  "variant": 34,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 69,
+ "fields": {
+  "variant": 35,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 70,
+ "fields": {
+  "variant": 35,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 71,
+ "fields": {
+  "variant": 36,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 72,
+ "fields": {
+  "variant": 36,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 73,
+ "fields": {
+  "variant": 37,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 74,
+ "fields": {
+  "variant": 37,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 75,
+ "fields": {
+  "variant": 38,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 76,
+ "fields": {
+  "variant": 38,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 77,
+ "fields": {
+  "variant": 39,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 78,
+ "fields": {
+  "variant": 39,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 79,
+ "fields": {
+  "variant": 40,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 80,
+ "fields": {
+  "variant": 40,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 81,
+ "fields": {
+  "variant": 41,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 82,
+ "fields": {
+  "variant": 41,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 83,
+ "fields": {
+  "variant": 42,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 84,
+ "fields": {
+  "variant": 42,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 85,
+ "fields": {
+  "variant": 43,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 86,
+ "fields": {
+  "variant": 43,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 87,
+ "fields": {
+  "variant": 44,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 88,
+ "fields": {
+  "variant": 44,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 89,
+ "fields": {
+  "variant": 45,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 4
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 90,
+ "fields": {
+  "variant": 45,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 91,
+ "fields": {
+  "variant": 46,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 92,
+ "fields": {
+  "variant": 46,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 93,
+ "fields": {
+  "variant": 47,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 94,
+ "fields": {
+  "variant": 47,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 95,
+ "fields": {
+  "variant": 48,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 96,
+ "fields": {
+  "variant": 48,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 97,
+ "fields": {
+  "variant": 49,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 98,
+ "fields": {
+  "variant": 49,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 99,
+ "fields": {
+  "variant": 50,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 100,
+ "fields": {
+  "variant": 50,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 101,
+ "fields": {
+  "variant": 51,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 102,
+ "fields": {
+  "variant": 51,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 103,
+ "fields": {
+  "variant": 52,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 104,
+ "fields": {
+  "variant": 52,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 105,
+ "fields": {
+  "variant": 53,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 106,
+ "fields": {
+  "variant": 53,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 107,
+ "fields": {
+  "variant": 54,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 108,
+ "fields": {
+  "variant": 54,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 109,
+ "fields": {
+  "variant": 55,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 110,
+ "fields": {
+  "variant": 55,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 111,
+ "fields": {
+  "variant": 56,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 112,
+ "fields": {
+  "variant": 56,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 113,
+ "fields": {
+  "variant": 57,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 114,
+ "fields": {
+  "variant": 57,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 115,
+ "fields": {
+  "variant": 58,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 116,
+ "fields": {
+  "variant": 58,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 117,
+ "fields": {
+  "variant": 59,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 118,
+ "fields": {
+  "variant": 59,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 119,
+ "fields": {
+  "variant": 60,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 120,
+ "fields": {
+  "variant": 60,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 121,
+ "fields": {
+  "variant": 61,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 122,
+ "fields": {
+  "variant": 61,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 123,
+ "fields": {
+  "variant": 62,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 124,
+ "fields": {
+  "variant": 62,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 125,
+ "fields": {
+  "variant": 63,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 126,
+ "fields": {
+  "variant": 63,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 127,
+ "fields": {
+  "variant": 64,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 128,
+ "fields": {
+  "variant": 64,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 129,
+ "fields": {
+  "variant": 65,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 130,
+ "fields": {
+  "variant": 65,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 131,
+ "fields": {
+  "variant": 66,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 132,
+ "fields": {
+  "variant": 66,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 133,
+ "fields": {
+  "variant": 67,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 134,
+ "fields": {
+  "variant": 67,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 135,
+ "fields": {
+  "variant": 68,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 136,
+ "fields": {
+  "variant": 68,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 137,
+ "fields": {
+  "variant": 69,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 138,
+ "fields": {
+  "variant": 69,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 139,
+ "fields": {
+  "variant": 70,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 140,
+ "fields": {
+  "variant": 70,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 141,
+ "fields": {
+  "variant": 71,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 142,
+ "fields": {
+  "variant": 71,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 143,
+ "fields": {
+  "variant": 72,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 144,
+ "fields": {
+  "variant": 72,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 145,
+ "fields": {
+  "variant": 73,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 146,
+ "fields": {
+  "variant": 73,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 147,
+ "fields": {
+  "variant": 74,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 148,
+ "fields": {
+  "variant": 74,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 149,
+ "fields": {
+  "variant": 75,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 150,
+ "fields": {
+  "variant": 75,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 151,
+ "fields": {
+  "variant": 76,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 152,
+ "fields": {
+  "variant": 76,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 153,
+ "fields": {
+  "variant": 77,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 154,
+ "fields": {
+  "variant": 77,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 155,
+ "fields": {
+  "variant": 78,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 156,
+ "fields": {
+  "variant": 78,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 157,
+ "fields": {
+  "variant": 79,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 158,
+ "fields": {
+  "variant": 79,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 159,
+ "fields": {
+  "variant": 80,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 160,
+ "fields": {
+  "variant": 80,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 161,
+ "fields": {
+  "variant": 81,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 162,
+ "fields": {
+  "variant": 81,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 163,
+ "fields": {
+  "variant": 82,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 164,
+ "fields": {
+  "variant": 82,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 165,
+ "fields": {
+  "variant": 83,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 166,
+ "fields": {
+  "variant": 83,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 167,
+ "fields": {
+  "variant": 84,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 168,
+ "fields": {
+  "variant": 84,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 169,
+ "fields": {
+  "variant": 85,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 170,
+ "fields": {
+  "variant": 85,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 171,
+ "fields": {
+  "variant": 86,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 2
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 172,
+ "fields": {
+  "variant": 86,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 173,
+ "fields": {
+  "variant": 87,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 1
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 174,
+ "fields": {
+  "variant": 87,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 175,
+ "fields": {
+  "variant": 88,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 176,
+ "fields": {
+  "variant": 88,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 177,
+ "fields": {
+  "variant": 89,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 178,
+ "fields": {
+  "variant": 89,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 179,
+ "fields": {
+  "variant": 90,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 180,
+ "fields": {
+  "variant": 90,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 181,
+ "fields": {
+  "variant": 91,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 182,
+ "fields": {
+  "variant": 91,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 183,
+ "fields": {
+  "variant": 92,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 184,
+ "fields": {
+  "variant": 92,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 185,
+ "fields": {
+  "variant": 93,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 186,
+ "fields": {
+  "variant": 93,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 187,
+ "fields": {
+  "variant": 94,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 2
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 188,
+ "fields": {
+  "variant": 94,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 189,
+ "fields": {
+  "variant": 95,
+  "warehouse": 1,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 190,
+ "fields": {
+  "variant": 95,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 191,
+ "fields": {
+  "variant": 96,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 192,
+ "fields": {
+  "variant": 96,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 193,
+ "fields": {
+  "variant": 97,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 194,
+ "fields": {
+  "variant": 97,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 195,
+ "fields": {
+  "variant": 98,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 196,
+ "fields": {
+  "variant": 98,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 197,
+ "fields": {
+  "variant": 99,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 198,
+ "fields": {
+  "variant": 99,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 199,
+ "fields": {
+  "variant": 100,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 200,
+ "fields": {
+  "variant": 100,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 201,
+ "fields": {
+  "variant": 101,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 202,
+ "fields": {
+  "variant": 101,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 203,
+ "fields": {
+  "variant": 102,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 204,
+ "fields": {
+  "variant": 102,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 205,
+ "fields": {
+  "variant": 103,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 206,
+ "fields": {
+  "variant": 103,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 207,
+ "fields": {
+  "variant": 104,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 208,
+ "fields": {
+  "variant": 104,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 209,
+ "fields": {
+  "variant": 105,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 210,
+ "fields": {
+  "variant": 105,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 211,
+ "fields": {
+  "variant": 106,
+  "warehouse": 1,
+  "quantity": 5,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 212,
+ "fields": {
+  "variant": 106,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 213,
+ "fields": {
+  "variant": 107,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 214,
+ "fields": {
+  "variant": 107,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 215,
+ "fields": {
+  "variant": 108,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 216,
+ "fields": {
+  "variant": 108,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 217,
+ "fields": {
+  "variant": 109,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 218,
+ "fields": {
+  "variant": 109,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 219,
+ "fields": {
+  "variant": 110,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 220,
+ "fields": {
+  "variant": 110,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 221,
+ "fields": {
+  "variant": 111,
+  "warehouse": 1,
+  "quantity": 6,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "inventory.inventory",
+ "pk": 222,
+ "fields": {
+  "variant": 111,
+  "warehouse": 2,
+  "quantity": 4,
+  "reserved_quantity": 0
+ }
+},
+{
+ "model": "delivery.branch",
+ "pk": 1,
+ "fields": {
+  "name": "Velora Chilonzor",
+  "address": "Toshkent, Chilonzor 7, Bunyodkor ko'chasi 12",
+  "phone": "+998 71 200 00 01",
+  "is_active": true
+ }
+},
+{
+ "model": "delivery.branch",
+ "pk": 2,
+ "fields": {
+  "name": "Velora Mega Planet",
+  "address": "Toshkent, Mega Planet, 2-qavat",
+  "phone": "+998 71 200 00 02",
+  "is_active": true
+ }
+},
+{
+ "model": "delivery.deliverytariff",
+ "pk": 1,
+ "fields": {
+  "name": "Toshkent bo'ylab",
+  "region": "",
+  "fee": "25000",
+  "free_from": "500000",
+  "eta_text": "1-2 kun",
+  "is_active": true
+ }
+},
+{
+ "model": "delivery.deliverytariff",
+ "pk": 2,
+ "fields": {
+  "name": "Viloyatlar",
+  "region": "Samarqand",
+  "fee": "45000",
+  "free_from": "900000",
+  "eta_text": "3-5 kun",
+  "is_active": true
+ }
+},
+{
+ "model": "promotions.promocode",
+ "pk": 1,
+ "fields": {
+  "code": "WELCOME10",
+  "discount_type": "percent",
+  "value": "10",
+  "starts_at": null,
+  "ends_at": null,
+  "usage_limit": 1000,
+  "per_user_limit": 1,
+  "min_order_total": "0",
+  "is_active": true,
+  "categories": []
+ }
+},
+{
+ "model": "promotions.promocode",
+ "pk": 2,
+ "fields": {
+  "code": "VELORA50",
+  "discount_type": "fixed",
+  "value": "50000",
+  "starts_at": null,
+  "ends_at": null,
+  "usage_limit": 1000,
+  "per_user_limit": 1,
+  "min_order_total": "300000",
+  "is_active": true,
+  "categories": []
+ }
+},
+{
+ "model": "promotions.banner",
+ "pk": 1,
+ "fields": {
+  "title": "Qish kolleksiyasi",
+  "subtitle": "Yangi paltolar va trikotaj",
+  "image": "/media/seed/hero-couple.jpg?v=3",
+  "link_type": "category",
+  "link_value": "paltolar",
+  "sort_order": 0,
+  "starts_at": null,
+  "ends_at": null,
+  "is_active": true
+ }
+},
+{
+ "model": "promotions.banner",
+ "pk": 2,
+ "fields": {
+  "title": "-20% gacha chegirmalar",
+  "subtitle": "Tanlangan modellarga",
+  "image": "/media/seed/women.jpg?v=3",
+  "link_type": "none",
+  "link_value": "",
+  "sort_order": 1,
+  "starts_at": null,
+  "ends_at": null,
+  "is_active": true
+ }
+},
+{
+ "model": "promotions.banner",
+ "pk": 3,
+ "fields": {
+  "title": "Yangi kelganlar",
+  "subtitle": "Bu haftaning tanlovi",
+  "image": "/media/seed/men.jpg?v=3",
+  "link_type": "none",
+  "link_value": "",
+  "sort_order": 2,
+  "starts_at": null,
+  "ends_at": null,
+  "is_active": true
+ }
+}
+]
