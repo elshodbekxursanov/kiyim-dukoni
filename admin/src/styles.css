@@ -11,7 +11,7 @@ h1{font:600 30px 'Cormorant Garamond',serif;margin:0 0 18px}h2{font:600 20px 'Co
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
 .stat .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.7px;font-weight:700}.stat .v{font:600 28px 'Cormorant Garamond',serif;margin-top:4px}
-.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}.layout{grid-template-columns:70px 1fr}.side .t{display:none}}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse}th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:11px 10px;border-bottom:1px solid #f0ebde;vertical-align:middle}tr.click{cursor:pointer}tr.click:hover td{background:#faf7ef}
 .btn{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.danger{background:#fff;color:var(--danger);border-color:#e7c7c7}.btn.sm{height:30px;padding:0 11px;font-size:12.5px}.btn:disabled{opacity:.45;cursor:not-allowed}
@@ -40,3 +40,21 @@ td{padding:11px 10px;border-bottom:1px solid #f0ebde;vertical-align:middle}tr.cl
 .chip button{border:0;background:none;cursor:pointer;font-size:15px;line-height:1}
 .chip.pick{cursor:pointer}.chip.pick.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .langsw{display:flex;gap:4px;margin:10px 0}.langsw button{flex:1;padding:5px 0;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;cursor:pointer;font-size:12px}.langsw button.on{background:#fff;color:#111}
+/* tablet + phone: sidebar becomes a scrollable top bar */
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+.side{position:sticky;top:0;z-index:40;height:auto;flex-direction:row;align-items:center;gap:4px;padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.side .logo{padding:0 10px 0 4px;font-size:18px;letter-spacing:4px}.side .logo small{display:none}
+.side a{margin:0;padding:8px 12px;flex:none}
+.side .langsw{flex:none;margin:0 6px}
+.side .me{margin:0 0 0 auto;padding:0 0 0 12px;border:0;border-left:1px solid #34322d;display:flex;align-items:center;gap:10px;flex:none;font-size:12px}
+.side .me br{display:none}.side .me .btn{margin:0!important;height:30px;padding:0 10px}
+.main{padding:16px 14px}
+h1{font-size:24px}
+.card{padding:14px;overflow-x:auto}
+table{min-width:560px}
+.toast{left:14px;right:14px;bottom:14px;text-align:center}
+.drawer{padding:16px}
+.stickybar{flex-wrap:wrap}
+}
+
